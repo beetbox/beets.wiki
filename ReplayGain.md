@@ -2,17 +2,22 @@ Utilizes rgain (http://pypi.python.org/pypi/rgain) library to calculate and tag 
 
 Installation
 ---
-Install rgain library
+Install rgain library: `pip install rgain`
 
-`pip install rgain`
+
+Add `replaygain` to the `plugins` line within ~/.beetsconfig
+```
+[beets]
+plugins = replaygain
+```
 
 Configuring
 ---
-Add a replaygain block to beetsconfig
+Add a replaygain block to ~/.beetsconfig
 ```
 [replaygain]
    mp3_format: fb2k
-   overwrite: false
+   overwrite: False
 ```
 
 *Options:*
