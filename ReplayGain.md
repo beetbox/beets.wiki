@@ -13,7 +13,7 @@ plugins = replaygain
 
 Configuring
 ---
-Add a replaygain block to ~/.beetsconfig
+Add a replaygain block to ~/.beetsconfig (optional)
 ```
 [replaygain]
    mp3_format: fb2k
