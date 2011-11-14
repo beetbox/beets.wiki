@@ -8,8 +8,10 @@ Debian:
 apt-get install libgstreamer0.10-0 gstreamer0.10-plugins-good python-gst0.10
 ```
 
-2. Install rgain library: `pip install rgain`
-
+2. Install rgain library:
+```
+pip install rgain
+```
 
 3. Add `replaygain` to the `plugins` line within ~/.beetsconfig
 ```
