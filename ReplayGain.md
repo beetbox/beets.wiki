@@ -1,11 +1,17 @@
-Utilizes rgain (http://pypi.python.org/pypi/rgain) library to calculate and tag imported files.
+Utilizes rgain (http://pypi.python.org/pypi/rgain) and GStreamer to calculate and tag imported files.
 
 Installation
 ---
-Install rgain library: `pip install rgain`
+1. Install GStreamer, the "good" plugins, and python bindings
+```
+Debian:
+apt-get install libgstreamer0.10-0 gstreamer0.10-plugins-good python-gst0.10
+```
+
+2. Install rgain library: `pip install rgain`
 
 
-Add `replaygain` to the `plugins` line within ~/.beetsconfig
+3. Add `replaygain` to the `plugins` line within ~/.beetsconfig
 ```
 [beets]
 plugins = replaygain
