@@ -16,13 +16,12 @@ Configuring
 Add a replaygain block to ~/.beetsconfig (optional)
 ```
 [replaygain]
-   mp3_format: fb2k
-   overwrite: False
+   overwrite: True
 ```
 
 *Options:*
 
-* `mp3_format` (optional) - The format to use when writing mp3 tags. Values: ql, fb2k, mp3gain. For more information see [rgain](https://bitbucket.org/fk/rgain).
+
 * `overwrite` (optional) - Overwrite existing replaygain tags. Values: True, False
 
 
