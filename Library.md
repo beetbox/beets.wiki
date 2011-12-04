@@ -15,6 +15,7 @@ Specifically, beets attempts to maintain the following invariant: *If the on-dis
 This leads to the following implementation policy:
 
 * On every write of disk metadata (`Item.write()`), the DB mtime is updated to match the post-write disk mtime.
+* Same for metadata reads (`Item.read()`).
 * On every modification to DB metadata (`item.field = ...`), the DB mtime is reset to zero.
 
 [ticket]: http://code.google.com/p/beets/issues/detail?id=227
