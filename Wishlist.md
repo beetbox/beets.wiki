@@ -18,6 +18,8 @@ knows!
   * tag-based organizing of music (with tags fetched from last.fm)
   * data collection during imports to help optimize thresholds and such
   * major refactoring of importer workflow to be UI-agnostic
+    * Specifically: importing in the Web UI? Or a native UI of some kind?
+  * Somebody in the IRC channel (martian?) suggested that there could be an asynchronous, extensible API for making decisions for the autotagger. This way, the command-line autotagger could have a simple Web-based decision-making interface where you provide all the necessary input at once. As part of this, you can imagine a revamping of the importer workflow that has several atomic steps: (1) add files (in place) to the library, marked as unprocessed; (2) manipulate the database tags, doing the real autotagging work; (3) moving/copying; (4) writing tags. The progress through this workflow could be recorded in the database and thus be paused and restarted.
 
 ## Interfaces
 
