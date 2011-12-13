@@ -34,6 +34,7 @@ This is a to-do list for every new release.
 
 # Announcement
 
+  * Change "default version" on [Read the Docs](http://readthedocs.org/dashboard/beets/versions/).
   * Announce on Twitter ([@b33ts](http://twitter.com/b33ts)).
   * Announce on forums.
   * Email mailing list.
