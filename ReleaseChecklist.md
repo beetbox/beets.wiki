@@ -34,7 +34,6 @@ This is a to-do list for every new release.
 
 # Announcement
 
-  * Update the changelog.
   * Announce on Twitter ([@b33ts](http://twitter.com/b33ts)).
   * Announce on forums.
   * Email mailing list.
