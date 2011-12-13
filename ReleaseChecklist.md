@@ -7,7 +7,9 @@ This is a to-do list for every new release.
     setup.py test`).
   * Check that `setup.py` is up to date (dependencies, version number, etc).
   * Check that `__version__` in root module is up to date.
-  * Check that `NEWS` is up to date.
+  * Check that the changelog is up to date and includes a human-readable summary
+    paragraph.
+  * Add release date to the changelog.
   * Spell-check with [codespell](https://github.com/lucasdemarchi/codespell):
     `./codespell.py -rq2 data/dictionary.txt ~/beets`
   * Make sure everything is checked in by [browsing
