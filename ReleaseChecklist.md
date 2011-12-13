@@ -41,5 +41,4 @@ This is a to-do list for every new release.
   * Update [Freshmeat listing](http://freshmeat.net/projects/beets/).
   * Update [AUR PKGBUILD](http://aur.archlinux.org/packages.php?ID=39577).
     (`makepkg -g` generates checksums; `makepkg --source` builds the tarball.)
-  * (Eventually:) Update Debian package (PPA?) (using
-  * [stdeb](http://github.com/astraw/stdeb)?), MacPorts package.
+  * (Eventually:) Update Debian package (and PPA?), MacPorts package.
