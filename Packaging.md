@@ -55,5 +55,4 @@ for MacPorts.
 
 ## Homebrew
 
-Here's brew's guide to writing
-[Formulae](https://github.com/mxcl/homebrew/wiki/Formula-Cookbook).
+Homebrew has a policy where it will not include packages which are installable via pip. So you can use `pip install beets`. See https://github.com/mxcl/homebrew/wiki/Homebrew-and-Python for more information.
