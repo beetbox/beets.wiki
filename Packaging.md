@@ -24,6 +24,12 @@ I think the best way to make deb packages from distutils/setuptools is using
 [stdeb](https://github.com/astraw/stdeb). Should probably set up a PPA for
 Ubuntu users.
 
+The official Debian package is available at
+http://packages.debian.org/sid/beets
+For Ubuntu, worst case scenario would be that it would be available in 12.10.
+
+Here are diverse resources if needed:
+
  * http://www.debian.org/doc/packaging-manuals/python-policy/
  * http://wiki.debian.org/Teams/PythonAppsPackagingTeam
  * http://wiki.debian.org/Teams/PythonModulesTeam
