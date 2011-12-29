@@ -1,4 +1,4 @@
-This is the beets wiki. It's home to developer documentation and semi-coherent notes about the beets project. If you're looking for help *using* beets, take a look at [the beets documentation](http://beets.readthedocs.org/) or take a look at the [[FAQ]].
+This is the beets wiki. It's home to developer documentation and semi-coherent notes about the beets project. If you're looking for help *using* beets, take a look at [the beets documentation](http://beets.readthedocs.org/) or the [[FAQ]].
 
 These wiki pages may be relevant to users:
 
@@ -11,6 +11,7 @@ These pages are more of interest to developers:
 * [[Testing]]: Notes on the test cases.
 * [[Optimization]]: If we ever get to a point where performance is a higher priority than functionality, this page lists some possible optimization opportunities.
 * [[ReleaseChecklist]]: How to make a new release of beets.
+* [[Library]]: Evolving notes about the architecture of the library component.
 
 Finally, these pages are mainly compendia of notes that may be helpful someday.
 
