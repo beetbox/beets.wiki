@@ -4,6 +4,7 @@ These wiki pages may be relevant to users:
 
 * [[Hacking]]: How to get involved with the beets project (even if you're not a programmer!). Also, how to live on the cutting edge by running beets from source.
 * [[FAQ]]: Answers all your questions about beets (things we get asked a lot in the #beets IRC channel on Freenode).
+* [[Cookbook]]: A collection of recipes for using beets to do amazing things.
 
 These pages are more of interest to developers:
 
