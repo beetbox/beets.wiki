@@ -14,16 +14,12 @@ Yes, this can happen. There are a number of possibilities:
   database](http://musicbrainz.org/) the MusicBrainz database. You can search
   on their site to make sure it's cataloged there. (If not, anyone can edit
   MusicBrainz -- so consider adding the data yourself.)
-* Beets won't show you possibilities from MusicBrainz with a mismatched number
-  of tracks. That is, if your album is missing tracks or has additional tracks
+* Beets won't show you possibilities from MusicBrainz with too few tracks
+  of tracks. That is, if your album has additional tracks
   beyond what the MB database reflects, then you'll never see a match for that
-  album. (This is because beets wouldn't know how to apply metadata to your
-  files in this case.) 
-  [Issue #33](http://code.google.com/p/beets/issues/detail?id=33)
-  proposes adding a system that automatically detects and reports
-  this situation. In the mean time, you might consider adding the tracks you
-  do have -- if you have a partial album -- using the "singleton" import mode
-  (choose T for "as Tracks" at the tagger prompt).
+  album.
+  [Issue #292](http://code.google.com/p/beets/issues/detail?id=292)
+  proposes rectifying this situation.
 * There are also some issues with multi-disc albums. See the relevant FAQ
   answer below.
 * If the track by itself contains no metadata at all, beets won't be able to
@@ -35,11 +31,6 @@ Yes, this can happen. There are a number of possibilities:
 If none of these situations apply and you're still having trouble tagging
 something, please [file a bug
 report](http://code.google.com/p/beets/issues/entry).
-
-## 1.1. But I entered the exact MusicBrainz ID
-
-Unfortunately, entering an MBID won't help if there's a mismatch in the number
-of tracks (see above).
 
 
 # 2. Beets doesn't seem to query MusicBrainz
