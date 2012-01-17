@@ -5,7 +5,7 @@ This is a to-do list for every new release.
   * `pylint -E beets` to check for errors.
   * Run all unit tests (`nosetests`, or `python -m test.testall`, or `python
     setup.py test`).
-  * Check that `setup.py` is up to date (dependencies, version number, etc).
+  * Check that `setup.py` is up to date (dependencies, version number, packages, etc).
   * Check that `__version__` in root module is up to date.
   * Check that the changelog is up to date and includes a human-readable summary
     paragraph.
