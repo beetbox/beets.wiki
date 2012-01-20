@@ -11,6 +11,7 @@ These pages are more of interest to developers:
 * [[MediaFile]]: The (reusable) infrastructure included with beets for reading and writing the tags on music files.
 * [[Testing]]: Notes on the test cases.
 * [[Optimization]]: If we ever get to a point where performance is a higher priority than functionality, this page lists some possible optimization opportunities.
+* [[Refactoring]]: Some plans for small- to medium-sized refactorings that beets might need.
 * [[ReleaseChecklist]]: How to make a new release of beets.
 * [[Library]]: Evolving notes about the architecture of the library component.
 
