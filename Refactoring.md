@@ -3,7 +3,7 @@ Refactoring Plans
 
 * Shrink the interface size of the metadata backend API by unifying ID lookups with string-based lookups. Currently, `beets.autotag.hooks` has four functions per that abstract DB lookups: `_album_for_id`, `_track_for_id`, `_album_candidates`, and `_item_candidates`. It would be nice to collapse this into just two functions, especially as we look at adding new (non-MB) backends via a plugin API.
 * Stop using a namespace package for beets plugins. This is causing headaches because [pip-installed packages have problems with namespace packages][pipbug]. [Flask has moved away from a flaskext package][flaskfix], so it might be wise to use Armin's example there.
-* Remove mb_artist_id tagging? Probably not useful, especially because each MB recording can now have multiple artists. It is currently now arbitrarily picking the first credit.
+* Remove or fix mb_artist_id tagging (which currently arbitrarily picks the first credit). A user mentioned that other taggers (Jaikoz and MediaMonkey) fill this field with a null-separated list of IDs, which seems much more useful.
 * Build a performance analyzer for the pipeline module to help optimize the importer pipeline stage decomposition.
 * Is `difflib.ratio()` a Levenshtein distance implementation? If so, replace our hand-rolled one and see if it's faster.
 * Experiment with a NoSQL-style database. Two good candidates include [sqlitedict][] and [sqlite3dbm][].
