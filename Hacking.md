@@ -2,20 +2,21 @@
 
 The easiest way to get started with the latest beets source is to use [pip](http://pip.openplans.org/)  to install an "editable" package. (You will also need [Mercurial](http://mercurial.selenic.com/)  installed.) Use this command:
 
-    $ pip install -e hg+https://beets.googlecode.com/hg/#egg=beets
+    $ pip install -e hg+https://bitbucket.org/adrian/beets#egg=beets
 
-(To install into a virtualenv (probably a good idea), provide the `-E` option to
+(To install into a virtualenv, provide the `-E` option to
 pip.) If you already have a released version of beets installed, you may need to
 remove it first by typing `pip uninstall beets`. The pip command above will put
 the beets source in a `src/beets` directory and install the `beet` CLI script to
 a standard location on your system.
 
-Alternatively, you can get the source via either [Mercurial at Google
-Code](http://code.google.com/p/beets/source/checkout) or [git at the GitHub
-mirror](http://github.com/sampsyo/beets). The pip method above installs
+Alternatively, you can get the source via either
+[Mercurial at BitBucket](http://bitbucket.org/adrian/beets)
+or
+[git at the GitHub mirror](http://github.com/sampsyo/beets). The pip method above installs
 dependencies automatically, but if you do it manually, you can use pip to
 install the Python modules `mutagen`, `munkres`, `unidecode`, and
-`python-musicbrainz2`. With that in place, you can just type `./beet` in the
+`musicbrainzngs`. With that in place, you can just type `./beet` in the
 source directory to run beets from there.
 
 
@@ -34,8 +35,8 @@ are a few ideas:
 
 * Promote beets! Help get the word out by telling your friends, writing a blog
   post, or discussing it on a forum you frequent.
-* A new Web site. [Beets' current site](http://beets.radbox.org/) leaves a
-  little to be desired. If you have design expertise, consider contributing a
+* Improve the Web site. [Beets' current site](http://beets.radbox.org/) is
+  pretty basic. If you have design expertise, consider contributing a
   new homepage for the project.
 * GUI design. For the time being, beets is a command-line-only affair. But
   that's mostly because I don't have any great ideas for what a good GUI
@@ -55,8 +56,7 @@ time being, these resources might be helpful:
 * The docstrings in the code should be somewhat elucidating. Type `pydoc
   beets.ui`, for instance, to get information about the UI module.
 * This wiki contains a lot of thought about beets' architecture. Take a look
-  at [the pages labeled
-  "Design"](http://code.google.com/p/beets/w/list?q=label:Design).
+  at the list of pages and browse around.
 * I try to keep a pretty complete short-term roadmap over at the [issue
   tracker](http://code.google.com/p/beets/issues/list). Try there if you want
   something to work on, and file any bugs or feature requests.
