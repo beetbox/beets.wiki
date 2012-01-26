@@ -12,6 +12,7 @@ Refactoring Plans
   * Declare defaults in a straightforward way (probably using a standalone "default.yaml").
   * Declaratively specify command-line options (probably using argparse) that override config file options. Make it easy to add both at once.
   * Find a reasonable way to just pass a big config object around instead of messing around with all these Library() parameters and the ImportConfig object.
+  * It would be great if the config file could be loaded before the command line is fully parsed. This would let plugins' `configure()` methods run with debug mode enabled.
 * Asynchronous import decisions. This is an idea due to martian on IRC. When importing, don't necessarily force a user's decision immediately. Importing is a multi-step process: add to library, look up in MB, make decisions, and copy/write files. This way, a fast process could index everything and then decisions could be made offline. Possibly using an alternate interface, maybe a GUI.
 * Resolve some strange behavior w.r.t. album-level fields and the update command. When there's an item with an inconsistent item-level field (i.e., two different items in the album have different values for the same album-level field) that is *not* written by the autotagger, it will get clobbered back to the uniform value even after `beet update`. The effect is that just importing and then immediately running `update` shows changes! That's confusing. The importer should probably enforce that all album-level fields are uniform.
 
