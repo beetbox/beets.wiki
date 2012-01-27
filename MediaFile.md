@@ -1,4 +1,6 @@
-# Introduction
+# MediaFile
+
+## Introduction
 
 MediaFile is a Python class that can be used for high-level, abstract operations
 on the metadata of music files. It is an abstraction layer on top of the
@@ -20,7 +22,7 @@ or throws an exception when a tag is accessed). If a tag is not present, an
 empty and false value of the appropriate type -- such as zero or the empty
 string -- is returned.
 
-# Usage
+## Usage
 
     >>> f = MediaFile('Lucy.mp3')
     >>> f.title
@@ -28,7 +30,7 @@ string -- is returned.
     >>> f.artist = 'The Beatles'
     >>> f.save()
 
-# Supported Metadata Fields
+## Supported Metadata Fields
 
 * `title`
 * `artist`
@@ -63,7 +65,7 @@ components are at least as large as the three component fields (that is, if
 `datetime.date.min` is returned. Obviously, setting the `date` field sets the
 three component fields.
 
-# Album Art
+## Album Art
 
 The `art` field is a little bit different. It can be either `None` (indicating
 no art at all) or a `(data, kind)` tuple. `data` is a bytesting containing the
@@ -72,7 +74,7 @@ image data and `kind` indicates the image codec. It's an instance of the
 supported formats because they are the only ones that can be supported across
 all audio metadata formats: MPEG-4 only supports PNG and JPEG.
 
-# Compatibility
+## Compatibility
 
 The ID3 and MPEG-4 test cases were created with iTunes and the FLAC and Ogg test
 cases were created (mostly) with
