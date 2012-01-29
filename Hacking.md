@@ -1,4 +1,4 @@
-# Getting the Source
+## Getting the Source
 
 The easiest way to get started with the latest beets source is to use [pip](http://pip.openplans.org/)  to install an "editable" package. (You will also need [Mercurial](http://mercurial.selenic.com/)  installed.) Use this command:
 
@@ -20,7 +20,7 @@ install the Python modules `mutagen`, `munkres`, `unidecode`, and
 source directory to run beets from there.
 
 
-# Getting Involved
+## Getting Involved
 
 Consider joining the [mailing list for
 beets](http://groups.google.com/group/beets-users). It's fairly low-traffic and
@@ -28,7 +28,7 @@ is used by both users and developers on the project. Or hang out in the #beets
 IRC channel on Freenode.
 
 
-# Contributing as a Non-Programmer
+## Contributing as a Non-Programmer
 
 You can help out with the beets project even if you're not a Python hacker! Here
 are a few ideas:
@@ -48,7 +48,7 @@ are a few ideas:
   for testing and measurement.
 
 
-# The Code
+## The Code
 
 I'll write a more thorough guide to beets' architecture eventually, but for the
 time being, these resources might be helpful:
@@ -61,7 +61,7 @@ time being, these resources might be helpful:
   tracker](http://code.google.com/p/beets/issues/list). Try there if you want
   something to work on, and file any bugs or feature requests.
 
-## Coding Conventions
+### Coding Conventions
 
 There are a few coding conventions I use in beets that you should probably know
 about if you want to work on beets:
