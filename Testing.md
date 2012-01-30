@@ -1,10 +1,10 @@
-# Running the Tests
+## Running the Tests
 
 If you have [nose](http://somethingaboutorange.com/mrl/projects/nose/), just run
 `nosetests` in the beets repository. Otherwise, `cd test` and then
 `./testall.py`.
 
-# Needs testing
+## Needs testing
 
   * library options
   * browsing functions (artists, albums, items) AND their naive implementations
@@ -13,13 +13,15 @@ If you have [nose](http://somethingaboutorange.com/mrl/projects/nose/), just run
     has some tests that should be reinstated once the WS is mocked out.
   * UI code -- this breaks all the time. Need a good way to mock the filesystem.
 
-# Refinements
+## Refinements
 
 It would be nice to get rid of the `rsrc` directory with all the sample files in
 it and instead just include the relevant metadata somewhere. A nice mock
 filesystem would also be convenient.
 
-# Red Flags
+The `test_mediafile_basic.py` file uses a bunch of trickery to generate about 500 different tests. Many of these are dependent, so it would make sense to collapse them into a smaller number of bigger tests. The trickery used here also doesn't seem to work with nose for unknown reasons, so going with a more straightforward style would be awesome.
+
+## Red Flags
 
 `coverage run --source=beets testall.py` (We're at about 60% coverage right now
 -- not too good! There are some pretty obvious things to cover, too.)
