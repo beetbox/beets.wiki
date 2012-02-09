@@ -15,6 +15,7 @@ Refactoring Plans
   * It would be great if the config file could be loaded before the command line is fully parsed. This would let plugins' `configure()` methods run with debug mode enabled.
 * Asynchronous import decisions. This is an idea due to martian on IRC. When importing, don't necessarily force a user's decision immediately. Importing is a multi-step process: add to library, look up in MB, make decisions, and copy/write files. This way, a fast process could index everything and then decisions could be made offline. Possibly using an alternate interface, maybe a GUI.
 * Resolve some strange behavior w.r.t. album-level fields and the update command. When there's an item with an inconsistent item-level field (i.e., two different items in the album have different values for the same album-level field) that is *not* written by the autotagger, it will get clobbered back to the uniform value even after `beet update`. The effect is that just importing and then immediately running `update` shows changes! That's confusing. The importer should probably enforce that all album-level fields are uniform.
+* Album art should be moved to a plugin. In addition to its current, automatic functionality, the plugin should be able to be run as a command (fetching art post-import for albums that are missing it).
 
 [pipbug]: https://bitbucket.org/tarek/distribute/issue/179/namespace-packages-installed-with-single
 [flaskfix]: http://flask.pocoo.org/docs/extensions/
