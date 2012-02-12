@@ -6,7 +6,7 @@ is lacking.
 Here's an attempt to answer a few.
 
 
-# 1. Beets can't find a match
+## 1. Why can't beets find a match? <a name="nomatch"></a>
 
 Yes, this can happen. There are a number of possibilities: 
 
@@ -33,13 +33,7 @@ something, please [file a bug
 report](http://code.google.com/p/beets/issues/entry).
 
 
-# 2. Beets doesn't seem to query MusicBrainz
-
-Beets will exit with an error if it can't contact MusicBrainz. It's more likely
-that there's no match for your album -- please see the previous question.
-
-
-# 3. How does beets handle multi-disc albums?
+## 2. How does beets handle multi-disc albums? <a name="multidisc"></a>
 
 As of 1.0b11, beets tags multi-disc albums as a _single unit_. To get a good
 match, it needs to treat all of the album's parts together as a single release.
@@ -59,7 +53,7 @@ If you have trouble tagging a multi-disc album, consider just putting all of its
 tracks into a single directory to force them to be tagged together.
 
 
-# 4. What is a MusicBrainz ID?
+## 3. What is a MusicBrainz ID? <a name="mbid"></a>
 
 An MBID looks like one of these:
 
@@ -75,7 +69,7 @@ albums) or a _recording_ page (when tagging singletons). Then, copy the URL of
 the page and paste it into beets.
 
 
-# 5. Why can't I use some of the included plugins?
+## 4. Why can't I use some of the included plugins? <a name="plugins"></a>
 
 Please make sure you're using the latest version of beets -- you might be using
 a version earlier than the one that introduced the plugin. In many cases, the
@@ -92,3 +86,27 @@ To see the beets documentation for your version (and avoid confusion with new
 features in trunk), [head to the docs](http://beets.readthedocs.org/) and select
 your version from the left-hand sidebar (or the buttons at the bottom of the
 screen).
+
+
+## 5. How can I run the latest source version of beets? <a name="src"></a>
+
+Beets sees regular releases (about every six weeks or so), but sometimes it's
+helpful to run on the "bleeding edge". To run the latest source:
+
+  1. Uninstall beets. If you installed using `pip`, you can just run `pip uninstall beets`.
+  2. Install from source. There are two easy ways to do this:
+    * Grab the source using Mercurial (`hg clone https://bitbucket.org/adrian/beets`) or git (`git clone https://github.com/sampsyo/beets.git`). Then `cd beets` and type `python setup.py install`.
+    * Use `pip` to install an "editable" version of beets based on an automatic source checkout. For example, run `pip install -e hg+https://bitbucket.org/adrian/beets#egg=beets` to clone beets from BitBucket using Mercurial and install it.
+
+More details about the beets source are available on the [[Hacking]] page.
+
+## 6. How do I report a bug in beets? <a name="bugs"></a>
+
+The [bug tracker](http://code.google.com/p/beets/issues/list) is currently hosted at Google Code. (It will eventually move to GitHub.) [Enter a new issue](http://code.google.com/p/beets/issues/entry) there to report a bug. Please follow these guidelines when reporting an issue:
+
+  * Most importantly: if beets is crashing, please [include the traceback](http://imgur.com/jacoj).
+  * If you can, try installing the latest beets source code to see if the bug is fixed in an unreleased version. You can also look at the [latest changelog entries](http://beets.readthedocs.org/en/latest/changelog.html) for descriptions of the problem you're seeing.
+  * Try to narrow your problem down to something specific. Is a particular plugin causing the problem? (You can disable plugins to see whether the problem goes away.) Is a some music file or a single album leading to the crash? (Try importing individual albums to determine which one is causing the problem.) Is some entry in your configuration file causing it? Et cetera.
+  * If you do narrow the problem down to a particular audio file or album, include it with your bug report so the developers can run tests.
+
+If you've never reported a bug before, Mozilla has some well-written [general guidelines for good bug reports](http://www.mozilla.org/bugs/).
