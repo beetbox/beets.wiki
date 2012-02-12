@@ -6,7 +6,7 @@ is lacking.
 Here's an attempt to answer a few.
 
 
-## 1. Why can't beets find a match? <a name="nomatch"></a>
+## <a name="nomatch"></a>1. Why can't beets find a match?
 
 Yes, this can happen. There are a number of possibilities: 
 
@@ -33,7 +33,7 @@ something, please [file a bug
 report](http://code.google.com/p/beets/issues/entry).
 
 
-## 2. How does beets handle multi-disc albums? <a name="multidisc"></a>
+## <a name="multidisc"></a> 2. How does beets handle multi-disc albums?
 
 As of 1.0b11, beets tags multi-disc albums as a _single unit_. To get a good
 match, it needs to treat all of the album's parts together as a single release.
@@ -53,7 +53,7 @@ If you have trouble tagging a multi-disc album, consider just putting all of its
 tracks into a single directory to force them to be tagged together.
 
 
-## 3. What is a MusicBrainz ID? <a name="mbid"></a>
+## <a name="mbid"></a> 3. What is a MusicBrainz ID?
 
 An MBID looks like one of these:
 
@@ -69,7 +69,7 @@ albums) or a _recording_ page (when tagging singletons). Then, copy the URL of
 the page and paste it into beets.
 
 
-## 4. Why can't I use some of the included plugins? <a name="plugins"></a>
+## <a name="plugins"></a> 4. Why can't I use some of the included plugins?
 
 Please make sure you're using the latest version of beets -- you might be using
 a version earlier than the one that introduced the plugin. In many cases, the
@@ -88,7 +88,7 @@ your version from the left-hand sidebar (or the buttons at the bottom of the
 screen).
 
 
-## 5. How can I run the latest source version of beets? <a name="src"></a>
+## <a name="src"></a> 5. How can I run the latest source version of beets?
 
 Beets sees regular releases (about every six weeks or so), but sometimes it's
 helpful to run on the "bleeding edge". To run the latest source:
@@ -100,7 +100,7 @@ helpful to run on the "bleeding edge". To run the latest source:
 
 More details about the beets source are available on the [[Hacking]] page.
 
-## 6. How do I report a bug in beets? <a name="bugs"></a>
+## <a name="bugs"></a> 6. How do I report a bug in beets?
 
 The [bug tracker](http://code.google.com/p/beets/issues/list) is currently hosted at Google Code. (It will eventually move to GitHub.) [Enter a new issue](http://code.google.com/p/beets/issues/entry) there to report a bug. Please follow these guidelines when reporting an issue:
 
