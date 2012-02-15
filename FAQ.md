@@ -1,9 +1,5 @@
 We get some Frequently Asked Questions in the #beets IRC channel from time to
-time and usually the answers people comes up with themselves, though at first
-logical, are not correct because an understanding of the inner workings of beets
-is lacking.
-
-Here's an attempt to answer a few.
+time. Here's an attempt to answer a few.
 
 
 ## <a name="nomatch"></a>1. Why can't beets find a match?
