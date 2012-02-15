@@ -110,3 +110,11 @@ The [bug tracker](http://code.google.com/p/beets/issues/list) is currently hoste
   * If you do narrow the problem down to a particular audio file or album, include it with your bug report so the developers can run tests.
 
 If you've never reported a bug before, Mozilla has some well-written [general guidelines for good bug reports](http://www.mozilla.org/bugs/).
+
+## <a name="kill"></a> 7. Control-C does not cancel a "beet import". How do I kill a running import?
+
+Typing a ^C (control-C) control sequence will not halt beets' multithreaded importer while it is waiting at a prompt for user input. Instead, hit "return" (dismissing the prompt) after typing ^C. Alternatively, just type a "b" for "aBort" at most prompts. Typing ^C *will* work if the importer interface is between prompts.
+
+Also note that beets may take some time to quit after ^C is typed; it tries to clean up after itself briefly even when canceled.
+
+(For developers: this is because the UI thread is blocking on `raw_input` and cannot be interrupted by the main thread, which is trying to close all pipeline stages in the exception handler by setting a flag. There is no simple way to remedy this.)
