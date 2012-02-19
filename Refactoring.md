@@ -22,12 +22,16 @@ Larger Things That Should Happen Soon
     * It would be great if the config file could be loaded before the command line is fully parsed. This would let plugins' `configure()` methods run with debug mode enabled.
 * Resolve some strange behavior w.r.t. album-level fields and the update command. When there's an item with an inconsistent item-level field (i.e., two different items in the album have different values for the same album-level field) that is *not* written by the autotagger, it will get clobbered back to the uniform value even after `beet update`. The effect is that just importing and then immediately running `update` shows changes! That's confusing. The importer should probably enforce that all album-level fields are uniform.
 * Strict typing and coercions for `Item` fields. `library.py` should specify the desired Python type of each `Item` field; when setting an attribute, the value should be converted to the given type (e.g., the string `'0'` becomes `False` when assigned). This will, for instance, make the `modify` command work correctly for non-string fields (see [#323](http://code.google.com/p/beets/issues/detail?id=323)). Currently, we're being saved by SQLite's weak typing, which does these coercions for us.
+* Find a way to simplify the user prompts in the importer. They're currently
+  running the risk of becoming "alphabet soup" from the point of view of the
+  user: the increasing number of choices has made it less obvious what should be
+  done at each step. 
 
 Farther-Out Ideas
 -----------------
 
 * Asynchronous import decisions. This is an idea due to martian on IRC. When importing, don't necessarily force a user's decision immediately. Importing is a multi-step process: add to library, look up in MB, make decisions, and copy/write files. This way, a fast process could index everything and then decisions could be made offline. Possibly using an alternate interface, maybe a GUI.
-* Experiment with a NoSQL-style database. Two good candidates include [sqlitedict][] and [sqlite3dbm][].
+* Experiment with a NoSQL-style database. Two good candidates include [sqlitedict][] and [sqlite3dbm][] (or, eventually, a LeveDB binding).
 
 [pipbug]: https://bitbucket.org/tarek/distribute/issue/179/namespace-packages-installed-with-single
 [flaskfix]: http://flask.pocoo.org/docs/extensions/
