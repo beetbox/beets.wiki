@@ -23,7 +23,7 @@ Fetch Album Art
 
 Beets automatically fetches album art for every album it imports! So, just by running `beet import /path/to/album`, you'll download an album art image and place it alongside the imported files.
 
-By default, however, beets does not embed the cover art into the files themselves. (This is required for some players, like iPods, to view the album art.) To embed album art, enable to [embedart][] plugin.
+By default, however, beets does not embed the cover art into the files themselves. (This is required for some players, like iPods, to view the album art.) To embed album art, enable the [embedart][] plugin.
 
 [embedart]: http://readthedocs.org/docs/beets/en/latest/plugins/embedart.html
 
