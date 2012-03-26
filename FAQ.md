@@ -10,8 +10,8 @@ Yes, this can happen. There are a number of possibilities:
   database](http://musicbrainz.org/) the MusicBrainz database. You can search
   on their site to make sure it's cataloged there. (If not, anyone can edit
   MusicBrainz -- so consider adding the data yourself.)
-* Beets won't show you possibilities from MusicBrainz with too few tracks
-  of tracks. That is, if your album has additional tracks
+* Beets won't show you possibilities from MusicBrainz with too *few* tracks.
+  That is, if your album has additional tracks
   beyond what the MB database reflects, then you'll never see a match for that
   album.
   [Issue #292](http://code.google.com/p/beets/issues/detail?id=292)
