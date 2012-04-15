@@ -40,8 +40,7 @@ Which would result in something like this:
  * http://www.id3.org/id3v2.4.0-frames
  * http://wiki.multimedia.cx/index.php?title=MP4#Meta_Data
  * http://code.google.com/p/php-reader/
- * http://www.geocities.com/xhelmboyx/quicktime/formats/mp4-layout.txt  (Yahoo
-   terminated GeoCities, we need to find a copy of that txt)
+ * http://www.geocities.com/xhelmboyx/quicktime/formats/mp4-layout.txt  ([on web archive](http://web.archive.org/web/20091024221536/http://geocities.com/xhelmboyx/quicktime/formats/mp4-layout.txt))
 
 ## Vorbis Comments standards
 
