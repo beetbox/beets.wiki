@@ -58,6 +58,8 @@ svn://anonsvn.kde.org/home/kde/trunk/extragear/multimedia/amarok/`
  * ["Music"](http://bitbucket.org/careytilden/music/overview/)
  * [Hystrix Audio](http://hystrixaudio.sourceforge.net/)
  * [zicbee](http://zicbee.gnux.info/)
+ * [musikCube](http://code.google.com/p/musikcube/)
+ * [moosic](http://www.nanoo.org/moosic/) (command-line)
 
 # Playback
 
