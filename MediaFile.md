@@ -100,7 +100,7 @@ able to interact with beets.
 
 For a (marginally readable) list of the ways various fields are interpreted and
 stored by MediaFile, see the very end of
-[mediafile.py](http://code.google.com/p/beets/source/browse/trunk/beets/mediafile.py).
+[mediafile.py](https://github.com/sampsyo/beets/blob/master/beets/mediafile.py).
 
 Images (album art) are stored in the standard ways for ID3 and MPEG-4. For all
 other formats, images are stored with the [METADATA_BLOCK_PICTURE
