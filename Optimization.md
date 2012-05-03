@@ -29,4 +29,3 @@ optimize it if it isn't an issue).
       confirmation so they can get directly to the copying/applying phase
     * new phase for album art
     * avoid getting tracks for albums with track number mismatch
-    * optimize filename generation (template substitution) using a code generation approach, [like jinja2](https://github.com/mitsuhiko/jinja2/blob/master/jinja2/compiler.py)
