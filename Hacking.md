@@ -80,9 +80,12 @@ about if you want to work on beets:
   to a Unicode string for displaying to the user. Every time you want to print
   out a string to the terminal or log it with the `logging` module, feed it
   through this function.
-* I'm currently trying to target Python 2.5 as a minimum version -- so if you
-  use the `with` statement, for instance, be sure to do a `__future__`
-  import.
+* I'm currently trying to target Python 2.6 as a minimum version -- so don't
+  try to use `DefaultDict`, for example.
+* Whenever you access the library database, do so through the provided Library
+  methods or via a Transaction object. Never call `lib.conn.*` directly.
+  Transaction objects help control concurrent access to the database and assist
+  in debugging conflicting accesses.
 
 For style, I do my best to adhere to [PEP
 8](http://www.python.org/dev/peps/pep-0008/) (but let me know if I get lazy).
