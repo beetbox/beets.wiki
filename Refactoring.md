@@ -29,7 +29,7 @@ A number of warts have developed on the plugin API.
 
 	imp.find_module(modname) # installed in Python tree
 
-**Use instances instead of classes.** It's very confusing that so many aspects of plugins happen at the level of the class itself. It would be much more natural for plugins to be treated as singletons, using `self` to store data. Use Trac's trick to force singleton usage -- __init__ called twice returns an existing instance. 
+**Use instances instead of classes.** It's very confusing that so many aspects of plugins happen at the level of the class itself. It would be much more natural for plugins to be treated as singletons, using `self` to store data. Use Trac's trick to force singleton usage -- `__init__` called twice returns an existing instance. 
 
 	class BeetsPlugin(object):
 		_instance = None
@@ -47,7 +47,7 @@ A number of warts have developed on the plugin API.
 
 Now we can **abandon decorators** for events and the like. Everything should be an ordinary method on the plugin class. And stuff like `commands()` should not be a method; it should be a field on the object.
 
-... still not sure about stuff like item_fields and template_funcs. Decorators seem alright for them, and assigning to self.* is somewhat cumbersome... all of that would have to go in __init__?
+... still not sure about stuff like `item_fields` and `template_funcs`. Decorators seem alright for them, and assigning to self.* is somewhat cumbersome... all of that would have to go in `__init__`?
 
 Smaller, Nearer-Term Changes
 ----------------------------
