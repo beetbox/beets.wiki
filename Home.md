@@ -16,6 +16,7 @@ These pages are more of interest to developers:
 * [[Refactoring]]: Some plans for small- to medium-sized refactorings that beets might need.
 * [[ReleaseChecklist]]: How to make a new release of beets.
 * [[Library]]: Evolving notes about the architecture of the library component.
+* [[Python3]]: Notes on porting beets to Python 3.x.
 
 Finally, these pages are mainly compendia of notes that may be helpful someday.
 
