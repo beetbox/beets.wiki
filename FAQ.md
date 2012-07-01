@@ -21,7 +21,7 @@ Yes, this can happen. There are a number of possibilities:
 * If the track by itself contains no metadata at all, beets won't be able to
   guess the artist and album. Beets currently can't derive that information
   from the filesystem hierarchy. Consider using [acoustic
-  fingerprinting](http://beets.readthedocs.org/en/latest/plugins/lastid.html)
+  fingerprinting](http://beets.readthedocs.org/en/latest/plugins/chroma.html)
   for these files.
 
 If none of these situations apply and you're still having trouble tagging
