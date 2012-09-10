@@ -117,10 +117,8 @@ Also note that beets may take some time to quit after ^C is typed; it tries to c
 
 (For developers: this is because the UI thread is blocking on `raw_input` and cannot be interrupted by the main thread, which is trying to close all pipeline stages in the exception handler by setting a flag. There is no simple way to remedy this.)
 
-## <a name="locked"></a> 8. The importer crashes, saying "sqlite3.OperationalError: database is locked".
+## <a name="move"></a> 8. I changed my path format configuration. How can I rename all my music to match the new templates?
 
-This is a known issue. It affects certain users intermittently and nondeterministically. Unfortunately, the developer can't reproduce the problem and no pattern has yet been discovered among the users that it does affect. Here are some things you can do:
+Just run the ["beet move"](http://beets.readthedocs.org/en/latest/reference/cli.html#move) command. Use a [query][] to rename a subset of your music or leave the query off to rename everything.
 
-* Adjust your [`timeout` setting](http://beets.readthedocs.org/en/latest/reference/config.html#timeout). Increasing this beyond the default value of 5.0 seems to solve the problem for most users.
-* Disable the multithreaded importer with the [`threaded` setting](http://beets.readthedocs.org/en/latest/reference/config.html#threaded). This will certainly solve the problem at the cost of performance.
-* Please [email me](mailto:adrian@radbox.org) with details about your setup (OS, Python version, hardware, disk and filesystem, network connection speed). If the error occurs frequently, it would be extremely helpful if you can give me a temporary guest account on your machine to reproduce the problem there.
+[query]: http://beets.readthedocs.org/en/latest/reference/query.html
