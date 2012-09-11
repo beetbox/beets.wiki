@@ -122,3 +122,9 @@ Also note that beets may take some time to quit after ^C is typed; it tries to c
 Just run the ["beet move"](http://beets.readthedocs.org/en/latest/reference/cli.html#move) command. Use a [query][] to rename a subset of your music or leave the query off to rename everything.
 
 [query]: http://beets.readthedocs.org/en/latest/reference/query.html
+
+## <a name="id3v24"></a> 9. Why doesn't beets update ID3 tags? Or, why are my MP3s missing ID3 tags altogether?
+
+Beets writes [ID3v2.4](http://www.id3.org/id3v2.4.0-structure) tags. Some software, including Windows (i.e., Windows Explorer and Windows Media Player) and [id3lib/id3v2](http://id3v2.sourceforge.net/), don't support v2.4 tags. When using 2.4-unaware software, it might look like the tags are unmodified or missing completely.
+
+This is due to [a limitation in the Mutagen library](http://code.google.com/p/mutagen/wiki/FAQ).
