@@ -23,6 +23,8 @@ The `test_mediafile_basic.py` file uses a bunch of trickery to generate about 50
 
 It would be awesome to enable [parallel test execution in nose](http://readthedocs.org/docs/nose/en/latest/doc_tests/test_multiprocess/multiprocess.html).
 
+There's a tool called [cram](https://bitheap.org/cram/) that looks useful for acceptance testing of CLI interactions.
+
 ## Red Flags
 
 `coverage run --source=beets testall.py` (We're at about 60% coverage right now
