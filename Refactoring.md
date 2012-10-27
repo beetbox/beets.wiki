@@ -56,6 +56,7 @@ Smaller, Nearer-Term Changes
 * Shrink the interface size of the metadata backend API by unifying ID lookups with string-based lookups. Currently, `beets.autotag.hooks` has four functions per that abstract DB lookups: `_album_for_id`, `_track_for_id`, `_album_candidates`, and `_item_candidates`. It would be nice to collapse this into just two functions, especially as we look at adding new (non-MB) backends via a plugin API.
 * Is `difflib.ratio()` a Levenshtein distance implementation? If so, replace our hand-rolled one and see if it's faster.
 * We should make better use of the `logging` module -- for instance, by using the hierarchy of loggers to differentiate between messages from the core vs. from plugins, etc.
+* It's confusing that `Album` objects are implicitly associated with a `Library` but `Item` objects are not. We should choose one or the other.
 
 Larger Things That Should Happen Soon
 -------------------------------------
