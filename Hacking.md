@@ -1,3 +1,4 @@
+
 ## Getting the Source
 
 The easiest way to get started with the latest beets source is to use [pip](http://pip.openplans.org/)  to install an "editable" package. (You will also need [Mercurial](http://mercurial.selenic.com/)  installed.) Use this command:
@@ -66,26 +67,47 @@ time being, these resources might be helpful:
 There are a few coding conventions I use in beets that you should probably know
 about if you want to work on beets:
 
-* All path names are handled internally as _byte strings_ (not unicode). This
-  is because POSIX operating systems' path names are only reliably usable as
-  byte strings -- even if you request unicode paths, you might still get back
-  bytes. The `bytestring_path` function in the `beets.util` module helps make
-  sure that everything is bytes.
-* Pass every path name trough the `syspath` function (also in `beets.util`)
-  before sending it to any *operating system* file operation (`open`, for
-  example). This is necessary to use long filenames (which, maddeningly, must
-  be unicode) on Windows. This allows us to consistently store bytes in the
-  database but use the native encoding rule on both POSIX and Windows.
-* Similarly, the `displayable_path` utility function converts bytestring paths
-  to a Unicode string for displaying to the user. Every time you want to print
-  out a string to the terminal or log it with the `logging` module, feed it
-  through this function.
 * I'm currently trying to target Python 2.6 as a minimum version -- so don't
   try to use `DefaultDict`, for example.
 * Whenever you access the library database, do so through the provided Library
   methods or via a Transaction object. Never call `lib.conn.*` directly.
   Transaction objects help control concurrent access to the database and assist
   in debugging conflicting accesses.
+* Consider using the [future imports][] `print_function`, `division`,
+  `absolute_import`, or even `unicode_literals`. These help keep your code
+  modern and will help in the eventual move to Python 3.
+* Never `print` informational messages; use the [logging][] module instead.
+  Always log Unicode strings (e.g., `log.debug(u"hello world")`). Prefer
+  [str.format][] over the [% operator][modformat]. Remember to use
+  `beets.util.displayable_path` to format paths for logging. (Note that
+  there are still plenty of logging statements that need to be converted to
+  Unicode. The command `ack "log\.\w*\\([^u]"` reveals them.)
+
+[future imports]: http://docs.python.org/library/__future__.html
+[logging]: http://docs.python.org/library/logging.html
+[str.format]: http://docs.python.org/library/stdtypes.html#str.format
+[modformat]: http://docs.python.org/library/stdtypes.html#string-formatting-operations
+
+A great deal of convention deals with the handling of **paths**. Paths are
+stored internally -- in the database, for instance -- as byte strings (not
+unicode objects). This is because POSIX operating systems' path names are only
+reliably usable as byte strings -- even if you request unicode paths, you might
+still get back bytes. On Windows, the strings are always encoded with UTF-8; on
+Unix, the encoding is controlled by the filesystem. Here are some guidelines to
+follow:
+
+* If you have a Unicode path or you're not sure whether something is Unicode or
+  not, pass it through `bytestring_path` function in the `beets.util` module to
+  convert it to bytes.
+* Pass every path name trough the `syspath` function (also in `beets.util`)
+  before sending it to any *operating system* file operation (`open`, for
+  example). This is necessary to use long filenames (which, maddeningly, must
+  be Unicode) on Windows. This allows us to consistently store bytes in the
+  database but use the native encoding rule on both POSIX and Windows.
+* Similarly, the `displayable_path` utility function converts bytestring paths
+  to a Unicode string for displaying to the user. Every time you want to print
+  out a string to the terminal or log it with the `logging` module, feed it
+  through this function.
 
 For style, I do my best to adhere to [PEP
 8](http://www.python.org/dev/peps/pep-0008/) (but let me know if I get lazy).
