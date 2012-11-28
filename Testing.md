@@ -19,8 +19,6 @@ It would be nice to get rid of the `rsrc` directory with all the sample files in
 it and instead just include the relevant metadata somewhere. A nice mock
 filesystem would also be convenient.
 
-The `test_mediafile_basic.py` file uses a bunch of trickery to generate about 500 different tests. Many of these are dependent, so it would make sense to collapse them into a smaller number of bigger tests. The trickery used here also doesn't seem to work with nose for unknown reasons, so going with a more straightforward style would be awesome.
-
 It would be awesome to enable [parallel test execution in nose](http://readthedocs.org/docs/nose/en/latest/doc_tests/test_multiprocess/multiprocess.html).
 
 There's a tool called [cram](https://bitheap.org/cram/) that looks useful for acceptance testing of CLI interactions.
