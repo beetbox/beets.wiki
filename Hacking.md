@@ -1,4 +1,3 @@
-
 ## Getting the Source
 
 The easiest way to get started with the latest beets source is to use [pip](http://pip.openplans.org/)  to install an "editable" package. (You will also need [Mercurial](http://mercurial.selenic.com/)  installed.) Use this command:
@@ -51,16 +50,13 @@ are a few ideas:
 
 ## The Code
 
-I'll write a more thorough guide to beets' architecture eventually, but for the
-time being, these resources might be helpful:
+The [[Architecture]] page serves as an introduction to beets' design.
+For more details, the docstrings in the code should be somewhat elucidating.
+Type `pydoc beets.ui`, for instance, to get information about the UI module.
 
-* The docstrings in the code should be somewhat elucidating. Type `pydoc
-  beets.ui`, for instance, to get information about the UI module.
-* This wiki contains a lot of thought about beets' architecture. Take a look
-  at the list of pages and browse around.
-* I try to keep a pretty complete short-term roadmap over at the [issue
-  tracker](http://code.google.com/p/beets/issues/list). Try there if you want
-  something to work on, and file any bugs or feature requests.
+I try to keep a pretty complete short-term roadmap over at the [issue
+tracker](http://code.google.com/p/beets/issues/list). Try there if you want
+something to work on, and file any bugs or feature requests.
 
 ### Coding Conventions
 
