@@ -1,7 +1,7 @@
 Architecture
 ============
 
-This document serves as a high-level overview of beets' software architecture. It describes everything that's currently in place, warts and all. (Future [[refactoring]] will help improve some of these decision, almost all of which were made in the early days of beets.)
+This document serves as a high-level overview of beets' software architecture. It describes everything that's currently in place, warts and all. (Future [[refactoring]] will help improve some of these decisions, almost all of which were made in the early days of beets.)
 
 This should serve as an introduction to the beets codebase for new developers. It's very much in progress, so please get in touch (via the [mailing list][], by [emailing the author directly][email], or on the `#beets` IRC channel on Freenode) if there's a particular subject you're interested in. I'll do my best to expand relevant sections. Feel free to edit and expand yourself if you're familiar with a particular part of beets.
 
