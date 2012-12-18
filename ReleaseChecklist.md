@@ -31,7 +31,6 @@ This is a to-do list for every new release.
   * Submit to PyPI: `python setup.py sdist upload`. Ensure we can install from
     PyPI: `~/venv/bin/pip install beets`.
   * Upload source distribution to Google Code. Change "Featured" label.
-  * Upload tarball to GitHub.
   * Tag and release dependent subprojects: pyacoustid, audioread, (bluelet, confit, ...)
 
 # Announcement
