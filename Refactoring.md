@@ -1,21 +1,8 @@
 Refactoring Plans
 =================
 
-Two Things to Do Before 1.0
+Plugin API Overhaul for 1.2
 ---------------------------
-
-### Configuration Overhaul
-
-I've started writing a new config system, based on YAML, called [confit](https://github.com/sampsyo/confit).
-
-* Move config and state files into a directory: `~/.config/beets` on Unix, `~/Application Support/beets` on Mac OS X, something else on Windows.
-* Move to YAML for the config file. Probably at the same time, build a nice, declarative system for configuration including the following:
-  * Declare defaults in a straightforward way (probably using a standalone "default.yaml").
-  * Declaratively specify command-line options (probably using argparse) that override config file options. Make it easy to add both at once.
-  * Find a reasonable way to just pass a big config object around instead of messing around with all these Library() parameters and the ImportConfig object.
-  * It would be great if the config file could be loaded before the command line is fully parsed. This would let plugins' `configure()` methods run with debug mode enabled.
-
-### Plugin API Overhaul
 
 A number of warts have developed on the plugin API.
 
@@ -48,6 +35,8 @@ A number of warts have developed on the plugin API.
 Now we can **abandon decorators** for events and the like. Everything should be an ordinary method on the plugin class. And stuff like `commands()` should not be a method; it should be a field on the object.
 
 ... still not sure about stuff like `item_fields` and `template_funcs`. Decorators seem alright for them, and assigning to self.* is somewhat cumbersome... all of that would have to go in `__init__`?
+
+At the same time, I would like to **move away from `optparse`**. In particular, [Argh](http://packages.python.org/argh/) is a *really* clean-looking wrapper for the newer `argparse`. To use it, however, we'll need to do something horrible to monkey-patch 2.7's argparse to support aliases. I wrote the patch that adds alias support in 3.2, but it is not backported to 2.7: http://hg.python.org/cpython/rev/4c0426261148/
 
 Smaller, Nearer-Term Changes
 ----------------------------
