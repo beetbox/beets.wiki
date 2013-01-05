@@ -10,13 +10,7 @@ Yes, this can happen. There are a number of possibilities:
   database](http://musicbrainz.org/) the MusicBrainz database. You can search
   on their site to make sure it's cataloged there. (If not, anyone can edit
   MusicBrainz -- so consider adding the data yourself.)
-* Beets won't show you possibilities from MusicBrainz with too *few* tracks.
-  That is, if your album has additional tracks
-  beyond what the MB database reflects, then you'll never see a match for that
-  album.
-  [Issue #292](http://code.google.com/p/beets/issues/detail?id=292)
-  proposes rectifying this situation.
-* There are also some issues with multi-disc albums. See the relevant FAQ
+* If the album in question is a multi-disc release, see the relevant FAQ
   answer below.
 * If the track by itself contains no metadata at all, beets won't be able to
   guess the artist and album. Beets currently can't derive that information
