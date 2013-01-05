@@ -12,7 +12,7 @@ Yes, this can happen. There are a number of possibilities:
   MusicBrainz -- so consider adding the data yourself.)
 * If the album in question is a multi-disc release, see the relevant FAQ
   answer below.
-* If the track by itself contains no metadata at all, beets won't be able to
+* If the music files contain no metadata at all, beets won't be able to
   guess the artist and album. Beets currently can't derive that information
   from the filesystem hierarchy. Consider using [acoustic
   fingerprinting](http://beets.readthedocs.org/en/latest/plugins/chroma.html)
@@ -59,6 +59,9 @@ You can get these IDs by [searching on the MusicBrainz web
 site](http://musicbrainz.org/)  and going to a _release_ page (when tagging full
 albums) or a _recording_ page (when tagging singletons). Then, copy the URL of
 the page and paste it into beets.
+
+Note that MusicBrainz has both "releases" and "release groups," which link
+together different versions of the same album. Use *release* IDs here.
 
 
 ## <a name="plugins"></a> 4. Why can't I use some of the included plugins?
