@@ -20,7 +20,9 @@ Yes, this can happen. There are a number of possibilities:
 
 If none of these situations apply and you're still having trouble tagging
 something, please [file a bug
-report](http://code.google.com/p/beets/issues/entry).
+report][bug report].
+
+[bug report]: http://code.google.com/p/beets/issues/entry
 
 
 ## <a name="multidisc"></a> 2. How does beets handle multi-disc albums?
@@ -122,3 +124,36 @@ Just run the ["beet move"](http://beets.readthedocs.org/en/latest/reference/cli.
 Beets writes [ID3v2.4](http://www.id3.org/id3v2.4.0-structure) tags. Some software, including Windows (i.e., Windows Explorer and Windows Media Player) and [id3lib/id3v2](http://id3v2.sourceforge.net/), don't support v2.4 tags. When using 2.4-unaware software, it might look like the tags are unmodified or missing completely.
 
 This is due to [a limitation in the Mutagen library](http://code.google.com/p/mutagen/wiki/FAQ).
+
+## <a name="upgrade"></a> 10. How do I upgrade to the latest version of beets?
+
+Run a command like this:
+
+    pip install -U beets
+
+The `-U` flag tells [pip][] to upgrade beets to the latest version. If you want a specific version, you can specify with using `==` like so:
+
+    pip install beets==1.0rc2
+
+[pip]: http://www.pip-installer.org
+
+## <a name="invalid"></a> 11. Why does beets complain that a file is "unreadable"?
+
+Beets will log a message like "unreadable file: /path/to/music.mp3" when it encounters files that *look* like music files (according to their extension) but seem to be broken. Most of the time, this is because the file is corrupted. To check whether the file is intact, try opening it in another media player (e.g., [VLC][]) to see whether it can read the file. You can also use specialized programs for checking file integrity---for example, type `metaflac --list music.flac` to check FLAC files.
+
+If beets still complains about a file that seems to be valid, [file a bug][bug report] and we'll look into it. There's always a possibility that there's a bug "upstream" in the [Mutagen][] library used by beets, in which case we'll forward the bug to that project's tracker.
+
+[vlc]: http://www.videolan.org/vlc/index.html
+[mutagen]: http://code.google.com/p/mutagen/
+
+## <a name="asispostfacto"></a> 12. How can I tell, after the fact, which albums I imported "as-is"?
+
+Enable the [import log][] to automatically record whenever you skip an album or accept one "as-is".
+
+Alternatively, you can find all the albums in your library that are missing MBIDs using a command like this:
+
+    beet ls -a mb_albumid::^$
+
+Assuming your files didn't have MBIDs already, then this will roughly correspond to those albums that didn't get autotagged.
+
+[import log]: http://beets.readthedocs.org/en/1.0rc2/reference/config.html#import-log
