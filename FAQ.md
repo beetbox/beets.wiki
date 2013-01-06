@@ -160,3 +160,18 @@ Alternatively, you can find all the albums in your library that are missing MBID
 Assuming your files didn't have MBIDs already, then this will roughly correspond to those albums that didn't get autotagged.
 
 [import log]: http://beets.readthedocs.org/en/1.0rc2/reference/config.html#import-log
+
+## <a name="discdir"></a> 13. Is there a path format that uses a "Disc N" directory only for multi-disc albums?
+
+Use the [inline plugin][inline] along with the `%if{}` function to accomplish this:
+
+    [beets]
+    plugins: inline
+
+    [paths]
+    default: $albumartist/$album%aunique{}/%if{$multidisc,Disc $disc/}$track $title
+
+    [pathfields]
+    multidisc: 1 if disctotal > 1 else 0
+    
+[inline]: http://readthedocs.org/docs/beets/-/plugins/inline.html
