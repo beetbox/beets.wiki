@@ -174,4 +174,4 @@ Use the [inline plugin][inline] along with the `%if{}` function to accomplish th
     [pathfields]
     multidisc: 1 if disctotal > 1 else 0
     
-[inline]: http://readthedocs.org/docs/beets/-/plugins/inline.html
+[inline]: http://beets.readthedocs.org/page/plugins/inline.html
