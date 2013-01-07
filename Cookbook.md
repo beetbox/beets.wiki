@@ -15,7 +15,7 @@ The `import_incremental` option will skip importing any directories that have be
 
 The last step is to set up cron or some other automation system to run `beet import /path/to/incoming/music`.
 
-[conf]: http://readthedocs.org/docs/beets/-/reference/config.html
+[conf]: http://beets.readthedocs.org/page/reference/config.html
 
 
 Fetch Album Art
