@@ -1,3 +1,5 @@
+# Data Source Plugin API
+
 This page is regarding the addition of necessary APIs to add new metadata source backends (i.e., other than MusicBrainz) via beets plugins.
 
 One user, @imenem, seems to have already started a couple of plugins for [Discogs](https://github.com/imenem/beets/blob/master/beetsplug/discogs.py) and [iTunes](https://github.com/imenem/beets/blob/master/beetsplug/itunes.py) matching using an ad-hoc API.
