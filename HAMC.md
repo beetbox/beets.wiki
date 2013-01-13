@@ -6,6 +6,42 @@ The goal is to define a common interface between music collections (servers) and
 [zx2c4 music]: http://git.zx2c4.com/zmusic-ng/about/
 [edna2]: http://blog.adamweidner.com/edna2.html
 
+## Protocol
+
+This section is currently a *very* rough first stab at defining the very beginnings of a protocol. It's possible it will need to be thrown out entirely and restarted from scratch.
+
+### The Basics
+
+Most endpoints respond with a JSON object. When the response has an HTTP code other than 200, the object must contain a key "error" whose value is a short string describing the error. If the HTTP response code is 200, the object must *not* have an "error" key.
+
+### Tracks
+
+These read-only endpoints give information about individual tracks (i.e., audio files).
+
+* `/tracks/query/QUERY`: Here, `QUERY` is a human-writable, textual description of songs to be matched. The query syntax is implementation-defined. (As an example, here's [beets' query syntax][beets query]; ZX2C4 Music's syntax is similar.) In the response, the "tracks" key contains a list of objects. Each object in the list represents a single matching track.
+* `/tracks/ID`: In which `ID` is an integer. In the response, the "track" key contains a single JSON object representing the identified track.
+* `/tracks/ID/file`: Rather than a JSON object, this endpoint responds with the audio file corresponding to the identified track. The file is in its native format and the HTTP Content-Type header must be set appropriately. The Content-Disposition header must contain `attachment` and `filename=NAME.EXT`.
+* `/tracks/ID/file.EXT`: As with the above endpoint, this responds with an audio file but the file must be in the format indicated by EXT. The available values for EXT are implementation-defined but must at least include "mp3" and "ogg". If the file is already in the requested format, it is returned unmodified; otherwise, a transcoded version is returned.
+
+Each JSON object that represents a track must contain at least the `id` key, which is an integer identifier as described above. Other metadata keys may include:
+
+* `title`
+* `artist`
+* `albumartist`
+* `album`
+* `track`
+* `tracktotal`
+* `disc`
+* `disctotal`
+
+(Et cetera. We could probably come up with a very long list here -- the goal being to standardize on a common set of key names for a reasonable subset of possible music metadata.)
+
+### Authentication
+
+TBD.
+
+[beets query]: http://beets.readthedocs.org/page/reference/query.html
+
 ## Other Protocols
 
 Existing proprietary or semi-open protocols like [DAAP][], [DLNA][], and [Subsonic][] play a similar role to HAMC. The goal here is to define a simple, easy-to-implement REST/JSON protocol without the legacy baggage of those efforts.
