@@ -18,12 +18,13 @@ Most endpoints respond with a JSON object. When the response has an HTTP code ot
 
 These read-only endpoints give information about individual tracks (i.e., audio files).
 
-* `/tracks/query/QUERY`: Here, `QUERY` is a human-writable, textual description of songs to be matched. The query syntax is implementation-defined. (As an example, here's [beets' query syntax][beets query]; ZX2C4 Music's syntax is similar.) In the response, the "tracks" key contains a list of objects. Each object in the list represents a single matching track.
-* `/tracks/ID`: In which `ID` is an integer. In the response, the "track" key contains a single JSON object representing the identified track.
-* `/tracks/ID/file`: Rather than a JSON object, this endpoint responds with the audio file corresponding to the identified track. The file is in its native format and the HTTP Content-Type header must be set appropriately. The Content-Disposition header must contain `attachment` and `filename=NAME.EXT`.
-* `/tracks/ID/file.EXT`: As with the above endpoint, this responds with an audio file but the file must be in the format indicated by EXT. The available values for EXT are implementation-defined but must at least include "mp3" and "ogg". If the file is already in the requested format, it is returned unmodified; otherwise, a transcoded version is returned.
+*    `/tracks/query/QUERY`: Here, `QUERY` is a human-writable, textual description of songs to be matched. The query syntax is implementation-defined. (As an example, here's [beets' query syntax][beets query]; ZX2C4 Music's syntax is similar.) In the response, the "tracks" key contains a list of objects. Each object in the list represents a single matching track.
 
-*Comment: What if the server isn't capable of transcoding to EXT (or doesn't transcode at all)? Why not use HTTP's built-in Accept: headers to handle this instead of `/tracks/ID/file.EXT`? Then you could send 406 Not Acceptable for an unsupported format and avoid reimplementing content type negotiation at a higher level. If there is a practical reason I am missing why this cannot be done, please explain.*
+*    `/tracks/ID`: In which `ID` is an integer. In the response, the "track" key contains a single JSON object representing the identified track.
+
+*    `/tracks/ID/file`: Rather than a JSON object, this endpoint responds with the audio file corresponding to the identified track. The HTTP Content-Type reflects the audio file type. The Content-Disposition header must contain `attachment` and `filename=NAME`.
+    
+     **Transcoding:** If the request includes an Accept header, the server may only provide audio files matching the requested MIME types. If the corresponding file is of a different (unsupported) type, the server can either transcode the file or send a 406 Not Acceptable error.
 
 Each JSON object that represents a track must contain at least the `id` key, which is an integer identifier as described above. Other metadata keys may include:
 
