@@ -40,6 +40,10 @@ Each JSON object that represents a track must contain at least the `id` key, whi
 
 TBD. Options include HTTP basic auth or cookies controlled by POST requests.
 
+### Pagination
+
+Also TDB. Since some queries can return many songs, it may be worthwhile to define an interface for (optionally) retrieving them in chunks to avoid, for example, blocking the browser thread with an enormous JSON decode.
+
 ### Server Information
 
 These endpoints are related to the operation of the music server.
@@ -52,7 +56,7 @@ These endpoints are related to the operation of the music server.
 
 While many applications can use the HAMC protocol, HTML/CSS/JavaScript clients are likely to be particularly useful. In particular, a `GET /` request should yield a useful HTML page.
 
-But multiple frontends could potentially be used with the same backend. As a practical consideration, frontends must be served from the same host as the API to avoid violating same-origin security policies. So additional interfaces can be hosted under `/fe/NAME` where NAME is a string identifying the particular frontend. In this case, the root URL, `/`, could be an alias for one particular interface -- say, `/fe/default`.
+But multiple frontends could potentially be used with the same backend. As a practical consideration, frontends must be served from the same host as the API to avoid violating same-origin security policies. So additional interfaces can be hosted under `/fe/NAME/` where NAME is a string identifying the particular frontend. In this case, the root URL, `/`, could be an alias for one particular interface -- say, `/fe/default/`.
 
 This API was designed so that a Web frontend can be written with static HTML, CSS, and JavaScript, so an HAMC server could conceivably ship decoupled from any particular frontend and load separate interface packages on-demand. As an example, a user of beets could run "beet web --frontend /path/to/interface" to run with a particular Web interface.
 
