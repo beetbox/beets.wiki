@@ -23,6 +23,8 @@ These read-only endpoints give information about individual tracks (i.e., audio 
 * `/tracks/ID/file`: Rather than a JSON object, this endpoint responds with the audio file corresponding to the identified track. The file is in its native format and the HTTP Content-Type header must be set appropriately. The Content-Disposition header must contain `attachment` and `filename=NAME.EXT`.
 * `/tracks/ID/file.EXT`: As with the above endpoint, this responds with an audio file but the file must be in the format indicated by EXT. The available values for EXT are implementation-defined but must at least include "mp3" and "ogg". If the file is already in the requested format, it is returned unmodified; otherwise, a transcoded version is returned.
 
+*Comment: What if the server isn't capable of transcoding to EXT (or doesn't transcode at all)? Why not use HTTP's built-in Accept: headers to handle this instead of `/tracks/ID/file.EXT`? Then you could send 406 Not Acceptable for an unsupported format and avoid reimplementing content type negotiation at a higher level. If there is a practical reason I am missing why this cannot be done, please explain.*
+
 Each JSON object that represents a track must contain at least the `id` key, which is an integer identifier as described above. Other metadata keys may include:
 
 * `title`
