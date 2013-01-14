@@ -42,7 +42,7 @@ TBD. Options include HTTP basic auth or cookies controlled by POST requests.
 
 ### Pagination
 
-Also TDB. Since some queries can return many songs, it may be worthwhile to define an interface for (optionally) retrieving them in chunks to avoid, for example, blocking the browser thread with an enormous JSON decode.
+Also TBD. Since some queries can return many songs, it may be worthwhile to define an interface for (optionally) retrieving them in chunks to avoid, for example, blocking the browser thread with an enormous JSON decode.
 
 ### Server Information
 
