@@ -4,7 +4,7 @@ The goal is to define a common interface between music collections (servers) and
 
 [web plugin]: http://beets.readthedocs.org/page/plugins/web.html
 [zx2c4 music]: http://git.zx2c4.com/zmusic-ng/about/
-[edna2]: http://blog.adamweidner.com/edna2.html
+[edna2]: http://pypi.python.org/pypi/edna2
 
 ## Protocol
 
