@@ -19,7 +19,6 @@ This is a to-do list for every new release.
   * Autotag some music, ensuring that at least some has Unicode metadata. (Also
     import some music without autotagging (`-A`) as it's a completely different
     codepath.)
-  * Run BPD, play some music, including some Unicode.
   * Try all known third-party plugins.
   * Uninstall all dependencies. Install into a virtualenv from a source
     distribution (`python setup.py sdist; ~/venv/bin/pip install
@@ -41,5 +40,6 @@ This is a to-do list for every new release.
   * Email mailing list.
   * Update [Freshmeat listing](http://freshmeat.net/projects/beets/).
   * Update [AUR PKGBUILD](http://aur.archlinux.org/packages.php?ID=39577).
-    (`makepkg -g` generates checksums; `makepkg --source` builds the tarball.)
-  * (Eventually:) Update Debian package (and PPA?), MacPorts package.
+    (`makepkg -g` generates checksums if necessary; `makepkg --source`
+    builds the tarball. Then use [burp](https://github.com/falconindy/burp)
+    to upload.)
