@@ -30,7 +30,7 @@ This is a to-do list for every new release.
 
 # Release
 
-  * Tag the revision in Mercurial (`hg tag 1.0bX`).
+  * Tag the revision in Mercurial (`hg tag v1.X.Y`).
   * Submit to PyPI: `python setup.py sdist upload`. Ensure we can install from
     PyPI: `~/venv/bin/pip install beets`.
   * Upload source distribution to Google Code. Change "Featured" label.
