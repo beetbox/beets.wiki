@@ -35,11 +35,11 @@ directory represents a multi-disc album that's been divided into multiple
 subdirectories. When it finds a situation like this, it collapses all of the
 items in the subdirectories into a single release for tagging.
 
-The heuristic works by looking at the names of a directory's subdirectories. If
-every subdirectory has "disc N" in the name, where N is a number, then the
-directory is collapsed. This also works for other magic words besides "disc",
-including "volume", "vol.", "part", and "CD", but every subdirectory must use
-the same keyword.
+The heuristic works by looking at the names of directories. If multiple
+subdirectories of a common parent directory follow the pattern "(title)
+disc (number) (...)" and the *prefix* (everything up to the number) is
+the same, the directories are collapsed together. One of the key words
+"disc" or "CD" must be present to make this work.
 
 If you have trouble tagging a multi-disc album, consider just putting all of its
 tracks into a single directory to force them to be tagged together.
