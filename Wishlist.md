@@ -40,3 +40,7 @@ knows!
   * evict: list items in my library folder that aren't in the database (or delete them)
   * manage your [MusicBrainz
     "collection"](http://wiki.musicbrainz.org/MusicCollection)
+
+## Plugins
+
+  * plugin for moving additional files (like cuesheets, scans etc.) into library on import
