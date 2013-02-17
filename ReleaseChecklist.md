@@ -44,6 +44,6 @@ This is a to-do list for every new release.
   * Email mailing list.
   * Update [Freshmeat listing](http://freshmeat.net/projects/beets/).
   * Update [AUR PKGBUILD](http://aur.archlinux.org/packages.php?ID=39577).
-    (`makepkg -g` generates checksums if necessary; `makepkg --source`
-    builds the tarball. Then use [burp](https://github.com/falconindy/burp)
-    to upload.)
+     * `makepkg -g` generates checksums if necessary.
+     * `makepkg --source` builds the tarball.
+     * Use [burp](https://github.com/falconindy/burp) to upload: ``burp -c multimedia beets-1.XbX-1.src.tar.gz``
