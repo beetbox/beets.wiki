@@ -10,15 +10,14 @@ Yes, this can happen. There are a number of possibilities:
   database](http://musicbrainz.org/) the MusicBrainz database. You can search
   on their site to make sure it's cataloged there. (If not, anyone can edit
   MusicBrainz -- so consider adding the data yourself.)
-* Try using the "enter search" or "enter ID" options to help the matching
-  process find the right MusicBrainz entry.
 * If the album in question is a multi-disc release, see the relevant FAQ
   answer below.
-* If the music files contain no metadata at all, beets won't be able to
-  guess the artist and album. Beets currently can't derive that information
-  from the filesystem hierarchy. Consider using [acoustic
+* The music files' metadata might be insufficient. Try using the "enter
+  search" or "enter ID" options to help the matching process find the
+  right MusicBrainz entry.
+* If you have a lot of files that are missing metadata, consider using [acoustic
   fingerprinting](http://beets.readthedocs.org/en/latest/plugins/chroma.html)
-  for these files.
+  for that music.
 
 If none of these situations apply and you're still having trouble tagging
 something, please [file a bug
