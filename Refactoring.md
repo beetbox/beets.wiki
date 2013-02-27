@@ -46,6 +46,7 @@ Smaller, Nearer-Term Changes
 * Is `difflib.ratio()` a Levenshtein distance implementation? If so, replace our hand-rolled one and see if it's faster.
 * We should make better use of the `logging` module -- for instance, by using the hierarchy of loggers to differentiate between messages from the core vs. from plugins, etc.
 * It's confusing that `Album` objects are implicitly associated with a `Library` but `Item` objects are not. We should choose one or the other.
+* Relatedly, `Item` objects have per-field dirty flags to avoid unnecessary updates. If we keep this, it should be a set, not a dict.
 
 Larger Things That Should Happen Soon
 -------------------------------------
@@ -62,6 +63,7 @@ Farther-Out Ideas
 
 * Asynchronous import decisions. This is an idea due to martian on IRC. When importing, don't necessarily force a user's decision immediately. Importing is a multi-step process: add to library, look up in MB, make decisions, and copy/write files. This way, a fast process could index everything and then decisions could be made offline. Possibly using an alternate interface, maybe a GUI.
 * Experiment with a NoSQL-style database. Two good candidates include [sqlitedict][] and [sqlite3dbm][] (or, eventually, a LeveDB binding).
+* Experiment with adopting an ORM (SQLAlchemy?) to simplify the library code while maintaining our current schema.
 
 [pipbug]: https://bitbucket.org/tarek/distribute/issue/179/namespace-packages-installed-with-single
 [flaskfix]: http://flask.pocoo.org/docs/extensions/
