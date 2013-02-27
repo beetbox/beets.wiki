@@ -42,8 +42,9 @@ disc (number) (...)" and the *prefix* (everything up to the number) is
 the same, the directories are collapsed together. One of the key words
 "disc" or "CD" must be present to make this work.
 
-If you have trouble tagging a multi-disc album, consider just putting all of its
-tracks into a single directory to force them to be tagged together.
+If you have trouble tagging a multi-disc album, consider the ``--flat``
+flag (which treats a whole tree as a single album) or just putting all
+the tracks into a single directory to force them to be tagged together.
 
 
 ## <a name="mbid"></a> 3. What is a MusicBrainz ID?
