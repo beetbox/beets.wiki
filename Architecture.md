@@ -78,7 +78,7 @@ This is a fairly complex topic, so contact me if you need more information and I
 
 ### Modification Times (mtime)
 
-In beets 1.0b11, we added filesystem mtime tracking to help speed up the `update` command (which needs to check whether the database is in sync with the filesystem). Here's the original [ticket on Google Code][ticket]. This feature turns out to be sort of complicated.
+In beets 1.0b11, we added filesystem mtime tracking to help speed up the `update` command (which needs to check whether the database is in sync with the filesystem). This feature turns out to be sort of complicated.
 
 For any Item, there are two mtimes: the *on-disk* mtime (maintained by the OS) and the *database* mtime (maintained by beets). Correspondingly, there is on-disk metadata (ID3 tags, for example) and DB metadata. The goal with the mtime is to ensure that the on-disk and DB mtimes match when the on-disk and DB metadata are in sync; this lets beets do a quick mtime check and avoid rereading files in some circumstances.
 
@@ -89,8 +89,6 @@ This leads to the following implementation policy:
 * On every write of disk metadata (`Item.write()`), the DB mtime is updated to match the post-write disk mtime.
 * Same for metadata reads (`Item.read()`).
 * On every modification to DB metadata (`item.field = ...`), the DB mtime is reset to zero.
-
-[ticket]: http://code.google.com/p/beets/issues/detail?id=227
 
 The Importer
 ------------

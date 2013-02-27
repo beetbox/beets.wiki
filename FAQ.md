@@ -23,7 +23,7 @@ If none of these situations apply and you're still having trouble tagging
 something, please [file a bug
 report][bug report].
 
-[bug report]: http://code.google.com/p/beets/issues/entry
+[bug report]: https://github.com/sampsyo/beets/issues/new
 
 
 ## <a name="multidisc"></a> 2. How does beets handle multi-disc albums?
@@ -99,7 +99,7 @@ More details about the beets source are available on the [[Hacking]] page.
 
 ## <a name="bugs"></a> 6. How do I report a bug in beets?
 
-The [bug tracker](http://code.google.com/p/beets/issues/list) is currently hosted at Google Code. (It will eventually move to GitHub.) [Enter a new issue](http://code.google.com/p/beets/issues/entry) there to report a bug. Please follow these guidelines when reporting an issue:
+We use the [issue tracker](https://github.com/sampsyo/beets/issues) on GitHub. (Older issues are still on Google Code; these will be migrated eventually.) [Enter a new issue][bug report] there to report a bug. Please follow these guidelines when reporting an issue:
 
   * Most importantly: if beets is crashing, please [include the traceback](http://imgur.com/jacoj). Tracebacks can be more readable if you put them in a pastebin (e.g., [Gist](https://gist.github.com/) or [Hastebin](http://hastebin.com/)), especially when communicating over IRC or email.
   * Turn on beets' debug output (using the -v option: for example, ``beet -v import ...``) and include that with your bug report. Look through this verbose output for any red flags that might point to the problem.

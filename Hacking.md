@@ -54,9 +54,7 @@ The [[Architecture]] page serves as an introduction to beets' design.
 For more details, the docstrings in the code should be somewhat elucidating.
 Type `pydoc beets.ui`, for instance, to get information about the UI module.
 
-I try to keep a pretty complete short-term roadmap over at the [issue
-tracker](http://code.google.com/p/beets/issues/list). Try there if you want
-something to work on, and file any bugs or feature requests.
+There are always interesting problems (both features and bugs) to work on in the [issue tracker](https://github.com/sampsyo/beets/issues).
 
 ### Coding Conventions
 
