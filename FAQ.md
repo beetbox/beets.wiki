@@ -177,3 +177,7 @@ Use the [inline plugin][inline] along with the `%if{}` function to accomplish th
     multidisc: 1 if disctotal > 1 else 0
     
 [inline]: http://beets.readthedocs.org/page/plugins/inline.html
+
+## <a name="importhang"></a> 14. An import seems to have finished, but beets is still running. Did it hang?
+
+Probably not. Beets uses a *multithreaded importer* that overlaps many different activities: it can prompt you for decisions while, in the background, it talks to MusicBrainz and copies files. This means that, even after you make your last decision, there may be a backlog of files to be copied into place and tags to be written. (Plugin tasks, like looking up lyrics and genres, also run at this time.) If beets pauses after you see all the albums go by, have patience.
