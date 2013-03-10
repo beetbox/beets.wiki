@@ -33,4 +33,6 @@ Mutagen. Right now, the warnings are: buffer has been replaced with memoryview
 in py3k, and we use some integer division. Python 2.6 supports `b''` literals,
 but Python 2.5 doesn't.
 
-Use [unicode-nazi](http://pypi.python.org/pypi/unicode-nazi).
+Use [unicode-nazi](http://pypi.python.org/pypi/unicode-nazi). This tool finds lots of places
+where we're sloppy about Unicode strings. Try running `python -m unicodenazi beet version`
+or putting `import unicodenazi` at the top of `testall.py`.
