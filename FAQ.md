@@ -189,3 +189,5 @@ When naming files, beets replaces certain characters to avoid causing problems o
 The [`replace` config option][replace] controls which replacements are made. By default, beets makes filenames safe for all known platforms by replacing several patterns with underscores. This means that, even on Unix, filenames are made Windows-safe so that network filesystems (such as SMB) can be used safely.
 
 Most notably, Windows forbids trailing dots, so a folder called "M.I.A." will be rewritten to "M.I.A_" by default. Change the `replace` config if you don't want this behavior and don't need Windows-safe names.
+
+[replace]: http://beets.readthedocs.org/page/reference/config.html#replace
