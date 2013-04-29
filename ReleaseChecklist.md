@@ -14,7 +14,7 @@ This is a to-do list for every new release.
     paragraph.
   * Add release date to the changelog.
   * Spell-check with [codespell](https://github.com/lucasdemarchi/codespell):
-    `./codespell.py -rq2 data/dictionary.txt ~/beets`
+    `./codespell.py -q2 ~/beets`
   * Make sure everything is checked in by [browsing
     source](http://code.google.com/p/beets/source/browse/) and `hg st`.
   * Try all the basic built-in commands and switches on existing _large_
