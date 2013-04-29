@@ -3,8 +3,7 @@ This is a to-do list for every new release.
 # Verification
 
   * `pylint -E beets` to check for errors.
-  * Run all unit tests (`nosetests`, or `python -m test.testall`, or `python
-    setup.py test`).
+  * Run all unit tests (`tox`).
   * Version number bump:
      * `setup.py`
      * `__version__` in root module
