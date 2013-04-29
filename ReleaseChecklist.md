@@ -15,17 +15,9 @@ This is a to-do list for every new release.
   * Add release date to the changelog.
   * Spell-check with [codespell](https://github.com/lucasdemarchi/codespell):
     `./codespell.py -q2 ~/beets`
-  * Make sure everything is checked in by [browsing
-    source](http://code.google.com/p/beets/source/browse/) and `hg st`.
-  * Try all the basic built-in commands and switches on existing _large_
-    library.
-  * Autotag some music, ensuring that at least some has Unicode metadata. (Also
-    import some music without autotagging (`-A`) as it's a completely different
-    codepath.)
-  * Try all known third-party plugins.
-  * Uninstall all dependencies. Install into a virtualenv from a source
-    distribution (`python setup.py sdist; ~/venv/bin/pip install
-    dist/beets-XXX.tar.gz`) and repeat the above.
+  * Try all the basic built-in commands on an existing _large_
+    library. Import some music, with autotagging both on (the default) and
+    off (`-A`).
 
 # Release
 
