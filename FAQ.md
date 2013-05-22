@@ -77,7 +77,7 @@ which version added the plugin. (You can type `beet version` to check which
 version of beets you have installed.)
 
 If you want to live on the bleeding edge and use the latest source version of
-beets, you can [[check out the source|Hacking]].
+beets, you can check out the source (see the next question).
 
 To see the beets documentation for your version (and avoid confusion with new
 features in trunk), [head to the docs](http://beets.readthedocs.org/) and select
