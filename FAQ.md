@@ -92,7 +92,7 @@ helpful to run on the "bleeding edge". To run the latest source:
 
   1. Uninstall beets. If you installed using `pip`, you can just run `pip uninstall beets`.
   2. Install from source. There are a few easy ways to do this:
-    * Use `pip` to install the latest snapshot: just type `pip install beets==dev`.
+    * Use `pip` to install the latest snapshot tarball: just type `pip install https://github.com/sampsyo/beets/tarball/master`.
     * Grab the source using Mercurial (`hg clone https://bitbucket.org/adrian/beets`) or git (`git clone https://github.com/sampsyo/beets.git`). Then `cd beets` and type `python setup.py install`.
     * Use `pip` to install an "editable" version of beets based on an automatic source checkout. For example, run `pip install -e hg+https://bitbucket.org/adrian/beets#egg=beets` to clone beets from BitBucket using Mercurial and install it, allowing you to modify the source in-place to try out changes.
 
