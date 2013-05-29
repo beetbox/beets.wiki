@@ -167,14 +167,11 @@ Assuming your files didn't have MBIDs already, then this will roughly correspond
 
 Use the [inline plugin][inline] along with the `%if{}` function to accomplish this:
 
-    [beets]
     plugins: inline
-
-    [paths]
-    default: $albumartist/$album%aunique{}/%if{$multidisc,Disc $disc/}$track $title
-
-    [pathfields]
-    multidisc: 1 if disctotal > 1 else 0
+    paths:
+        default: $albumartist/$album%aunique{}/%if{$multidisc,Disc $disc/}$track $title
+    item_fields:
+        multidisc: 1 if disctotal > 1 else 0
     
 [inline]: http://beets.readthedocs.org/page/plugins/inline.html
 
