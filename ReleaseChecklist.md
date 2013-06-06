@@ -24,7 +24,10 @@ This is a to-do list for every new release.
   * Tag the revision in Mercurial (`hg tag v1.X.Y`).
   * Submit to PyPI: `python setup.py sdist upload`. Ensure we can install from
     PyPI: `~/venv/bin/pip install beets`.
-  * Tag and release dependent subprojects: pyacoustid, audioread, (bluelet, confit, ...)
+  * Tag and release dependent subprojects: [pyacoustid][], [audioread][], (bluelet, confit, mediafile, ...)
+
+[pyacoustid]: https://github.com/sampsyo/pyacoustid
+[audioread]: https://github.com/sampsyo/audioread
 
 # Announcement
 
