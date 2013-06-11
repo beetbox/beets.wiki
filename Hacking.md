@@ -15,7 +15,7 @@ Alternatively, you can get the source via either
 or
 [git at the GitHub mirror](http://github.com/sampsyo/beets). The pip method above installs
 dependencies automatically, but if you do it manually, you can use pip to
-install the Python modules `mutagen`, `munkres`, `unidecode`, and
+install the Python modules `mutagen`, `munkres`, `unidecode`, `pyYAML`, and
 `musicbrainzngs`. With that in place, you can just type `./beet` in the
 source directory to run beets from there.
 
