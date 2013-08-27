@@ -25,9 +25,11 @@ This is a to-do list for every new release.
   * Submit to PyPI: `python setup.py sdist upload`. Ensure we can install from
     PyPI: `~/venv/bin/pip install beets`.
   * Tag and release dependent subprojects: [pyacoustid][], [audioread][], (bluelet, confit, mediafile, ...)
+  * Paste the changelog into a [GitHub release][].
 
 [pyacoustid]: https://github.com/sampsyo/pyacoustid
 [audioread]: https://github.com/sampsyo/audioread
+[github release]: https://github.com/sampsyo/beets/releases
 
 # Announcement
 
@@ -36,7 +38,10 @@ This is a to-do list for every new release.
   * Announce on forums.
   * Email mailing list.
   * Update [Freshmeat listing](http://freshmeat.net/projects/beets/).
-  * Update [AUR PKGBUILD](http://aur.archlinux.org/packages.php?ID=39577).
-     * `makepkg -g` generates checksums if necessary.
-     * `makepkg --source` builds the tarball.
-     * Use [burp](https://github.com/falconindy/burp) to upload: ``burp -c multimedia beets-1.XbX-1.src.tar.gz``
+
+The distro packages have their own maintainers. Non-exhaustive list:
+* [Arch Linux](https://www.archlinux.org/packages/community/any/beets/)
+* [Debian](http://packages.qa.debian.org/b/beets.html)
+* [Ubuntu](https://launchpad.net/ubuntu/+source/beets)
+* [FreeBSD](http://www.freebsd.org/cgi/query-pr.cgi?pr=176087)
+* [Gentoo](http://packages.gentoo.org/package/media-sound/beets)
