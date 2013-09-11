@@ -1,0 +1,1 @@
+Here, we'll design the oft-requested **attachments** feature (see [#111](https://github.com/sampsyo/beets/issues/111)).
