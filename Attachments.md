@@ -21,3 +21,8 @@ Upon import of audio files into the Beets library, users may wish to...
 * Track the attachments in the database as well as move them
   * Could open up possibilities to use the CUE file to split large FLAC files
   * Possibility to detect which attachments are meant to exist and those that are clutter
+
+## Beets Functionality
+Beets would need new functionality to cover the above use cases, this is a list of what Beets would need to do.
+* Upon import, Beets would need to be able to analyse a folder and prompt the user that additional attachments exist. 
+* Beets would need to be able to offer options to the user when importing, ie. beets import --attachments=log,cue ...
