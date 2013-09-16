@@ -11,6 +11,7 @@ Upon import of audio files into the Beets library, users may wish to...
 * Have the ability to move arbitrary files associated with the audio files, by way of a prompt questioning the user whether or not to import 'file-x.x' or by way of user declaration in an optional command, "include files of .xx".
 * Declare a white list of file extensions they wish to import with the audio files.
 * Support sub-directories
+* Be able to query the database to see all albums with attachments and those without. ie. Find all albums without a .log file (so a user can re-rip those albums, for example).
 
 ## Optional use cases
 * Incorporate a log checker function to be able to see a list of all "100% Accurate Rip" Logs and those that aren't 100%.
