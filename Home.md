@@ -1,4 +1,4 @@
-This is the beets wiki. It's home to developer documentation and semi-coherent notes about the beets project. If you're looking for help *using* beets, take a look at [the beets documentation](http://beets.readthedocs.org/) or the [[FAQ]].
+This is the beets wiki. It's home to developer documentation and semi-coherent notes about the beets project. If you're looking for help *using* beets, take a look at [the beets documentation](http://beets.readthedocs.org/).
 
 These wiki pages may be relevant to users:
 
