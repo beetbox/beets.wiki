@@ -22,6 +22,8 @@ Upon import of audio files into the Beets library, users may wish to...
 * Convert cue sheets / log files to UTF-8.
 * If a log or cue file is found, rename the file to $artist - $album.cue/log or other given variables names.
 * If several images are present in the original folder, put them in an "artwork" directory in the new library folder (front.jpg, back.jpg, cd.jpg)
+* Possibility to use the CUE file to split large FLAC files
+* Possibility to detect which attachments are meant to exist and those that are clutter
 
 ## Beets functionality
 Beets would need new functionality to cover the above use cases, this is a list of what Beets would need to do.
