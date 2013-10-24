@@ -13,8 +13,6 @@ Upon import of audio files into the Beets library, users may wish to...
 * Support sub-directories
 * Be able to query the database to see all albums with attachments and those without. ie. Find all albums without a .log file (so a user can re-rip those albums, for example).
 * Track the attachments in the database as well as move them
-  * Could open up possibilities to use the CUE file to split large FLAC files
-  * Possibility to detect which attachments are meant to exist and those that are clutter
   * Ability to query the database to see which attachments exist and where
 
 ## Optional use cases
