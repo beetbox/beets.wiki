@@ -50,10 +50,10 @@ Also it would be very useful to define the level of files, that is the album fol
 in terms of the config file i assume it would look like this
 `plugins: bpd fetchart embedart replaygain mpdupdate fromfilename filemove `
 `filemove:
-    type: *.jpg *.png *.lyric *.lyrics
-    level: 2`
+    type: *.jpg *.png *.lyric *.lyrics`
+    `level: 2`
 
 Then when you start beet import it will move/copy the audio files and arrange them but in addition will move/copy the associated files to the respective locations based on the configs that is:
 album level files -> album folder
-artist levelfeils -> artist root folder
+artist levelfiles -> artist root folder
 
