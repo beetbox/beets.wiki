@@ -44,3 +44,16 @@ knows!
 ## Plugins
 
   * plugin for moving additional files (like cuesheets, scans etc.) into library on import
+  * This would work in the following way:
+in the config file you would enable the "move additional files" plugin (maybe "filemove" plugin for short) and configure it based on file type.
+Also it would be very useful to define the level of files, that is the album folder level (move the album folder files to the associated $album folder and the artist level (move the files found in the artist root folder to the $albumartist/$artist) folder. Also a move/copy option and a delete previous/empty folder could also be great
+in terms of the config file i assume it would look like this
+`plugins: bpd fetchart embedart replaygain mpdupdate fromfilename filemove `
+`filemove:
+    type: *.jpg *.png *.lyric *.lyrics
+    level: 2`
+
+Then when you start beet import it will move/copy the audio files and arrange them but in addition will move/copy the associated files to the respective locations based on the configs that is:
+album level files -> album folder
+artist levelfeils -> artist root folder
+
