@@ -11,6 +11,7 @@ Upon import of audio files into the Beets library, users may wish to...
 * Have the ability to move arbitrary files associated with the audio files, by way of a prompt questioning the user whether or not to import 'file-x.x' or by way of user declaration in an optional command, "include files of .xx".
 * Declare a white list of file extensions they wish to import with the audio files.
 * Support sub-directories
+* Enable copy/move of Artist level images to corresponding Artist in beets structure, that is if pinkfloyd.jpg is present in the pink floyd artist folder move it to the pink floyd root level in the beets output
 * Be able to query the database to see all albums with attachments and those without. ie. Find all albums without a .log file (so a user can re-rip those albums, for example).
 * Track the attachments in the database as well as move them
   * Ability to query the database to see which attachments exist and where
