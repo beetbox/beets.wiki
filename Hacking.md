@@ -1,14 +1,18 @@
 ## Getting the Source
 
-The easiest way to get started with the latest beets source is to use [pip](http://pip.openplans.org/)  to install an "editable" package. (You will also need [Mercurial](http://mercurial.selenic.com/)  installed.) Use this command:
+The easiest way to get started with the latest beets source is to use [pip](http://pip.openplans.org/)  to install an "editable" package. Use one of the following commands: (If you want to use the hg repo you will also need [Mercurial](http://mercurial.selenic.com/)  installed.)
 
+    $ pip install -e git+https://github.com/sampsyo/beets.git#egg=beets
     $ pip install -e hg+https://bitbucket.org/adrian/beets#egg=beets
 
 (To install into a virtualenv, provide the `-E` option to
 pip.) If you already have a released version of beets installed, you may need to
 remove it first by typing `pip uninstall beets`. The pip command above will put
 the beets source in a `src/beets` directory and install the `beet` CLI script to
-a standard location on your system.
+a standard location on your system. You may want to use the `--src` option to specify
+the parent directory where the source will be checked out and the `--user` option
+s.t. the package will be installed to your home directory (c.f. the output of
+`pip install --help`). 
 
 Alternatively, you can get the source via either
 [Mercurial at BitBucket](http://bitbucket.org/adrian/beets)
