@@ -22,8 +22,10 @@ This is a to-do list for every new release.
 # Release
 
   * Tag the revision in Mercurial (`hg tag v1.X.Y`).
-  * Submit to PyPI: `python setup.py sdist upload`. Ensure we can install from
-    PyPI: `~/venv/bin/pip install beets`.
+  * Submit to PyPI: 
+      * Using Setuptools: `python setup.py sdist upload`
+      * Or [Twine](https://github.com/dstufft/twine): `twine upload dist/beets-1.X.Y.tar.gz`, along with the eventual [Wheel](http://wheel.readthedocs.org/)
+      * Ensure we can install from PyPI: `~/venv/bin/pip install beets`.
   * Tag and release dependent subprojects: [pyacoustid][], [audioread][], (bluelet, confit, mediafile, ...)
   * Paste the changelog into a [GitHub release][].
 
