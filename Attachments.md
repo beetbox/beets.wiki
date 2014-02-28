@@ -89,7 +89,7 @@ C:\Users\Joe>
 
 Some modification to the `beet list` function would also be necessary. Here is a suggested modification:
 
-`beet list [-apf] --attachments QUERY`
+`beet list --attachments QUERY`
 
 The extra `--attachments` flag would let the list command know that we're looking for associated files to albums, rather than singletons/albums themselves. This would print a list of all albums meeting the query.
 
