@@ -13,7 +13,10 @@ Upon import of audio files into the Beets library, users may wish to...
 * Support sub-directories
 * Enable copy/move of Artist level images to corresponding Artist in beets structure, that is if pinkfloyd.jpg is present in the pink floyd artist folder move it to the pink floyd root level in the beets output
 * Be able to query the database to see all albums with attachments and those without. ie. Find all albums without a .log file (so a user can re-rip those albums, for example).
-* Track the attachments in the database as well as move them
+* Track the attachments in the database
+  * Move the attachments
+  * Rename the attachments
+  * In the case of artwork, an option to convert between popular image formats such as jpg or png. This conversion feature may or may not belong in the attachments section, but a config option could be used to perform a conversion after artwork is downloaded.
   * Ability to query the database to see which attachments exist and where
 
 ## Optional use cases
