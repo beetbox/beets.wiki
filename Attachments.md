@@ -21,6 +21,7 @@ Upon import of audio files into the Beets library, users may wish to...
 ## Optional use cases
 * A configuration option to convert auto-downloaded image formats to the preferred format of the user (jpg/png) would allow for easy standardization in filetypes. (Does this feature belong in the attachments section?)
 * Incorporate a log checker function to be able to see a list of all "100% Accurate Rip" Logs and those that aren't 100%.
+  * This becomes a small issue when renaming files. The log files will look for certain filenames and will score less than 100% because beets has renamed them. During discussion, it seems that the renaming is and should be the desired effect, and that the log file will have to stay the way it is, at less than 100.
 * Convert cue sheets / log files to UTF-8.
 * If a log or cue file is found, rename the file to $artist - $album.cue/log or other given variables names.
 * If several images are present in the original folder, put them in an "artwork" directory in the new library folder (front.jpg, back.jpg, cd.jpg). This however, may cause an issue with media players that rely on an artwork file in the same directory as the files being played.
@@ -41,14 +42,15 @@ Here's a general way that the CLI could be organized. Please feel free to edit t
 
 A slight modification to the existing import function would be necessary, and would be largely preferred to using an attach command and doing everything manually. When importing normally, beets will also be scanning for files with extensions meeting those specified with the `-attachments` flag. If they are found, then they would be attached to the album exactly as if they were run through the `beet attach` command that follows.
 
-`beet attach [-cpe] [-i / -d] ATTACHMENT QUERY `
+`beet attach [-cpre] [-i / -d] ATTACHMENT QUERY `
 
-This command will take a file or directory, and then attach it to the album(s) meeting the supplied query. All non-image files will be attached normally. In the case of an image file (jpg/png), beets will assume that they are some kind of artwork (front cover or otherwise), and then prompt the user to enter what kind of artwork they're supplying. Based on the wikipedia page [here](http://en.wikipedia.org/wiki/ID3#ID3v2_Embedded_Image_Extension), there are a lot of different embedded image types ID3V2 supports that we should support. All artwork other than the front cover should be stored in an 'artwork' subdirectory in the album folder.
+This command will take a file or directory, and then attach it to the album(s) meeting the supplied query. All non-image files will be attached normally. In the case of an image file (jpg/png), beets will assume that they are some kind of artwork (front cover or otherwise), and then prompt the user to enter what kind of artwork they're supplying. Based on the wikipedia page [here](http://en.wikipedia.org/wiki/ID3#ID3v2_Embedded_Image_Extension), there are a lot of different embedded image types ID3V2 supports that we should support. All artwork other than the front cover should be stored in an 'artwork' subdirectory in the album folder. The exception to this is artist images. ID3v2 has an 'artist image' specification, and if the user, when prompted, selects the 'artist' option, the file will be placed in the artist directory, above the album directory as 'artist.jpg'. 
 
 For cases other than artwork, we can account for a few of them. Common files would be `.log` files and `.cue` files. Beets can be on the lookout for these and rename as necessary (or as specified by user in `config.yaml`).
 
 * `-c`, Copies the given attachment instead of moving it from its source location.
 * `-p`, Pretend to attach everything, but don't actually modify anything.
+* `-r`, Recursively search the given directory. If the `-a` flag is used, then this would be ignored.
 * `-e`, If the user at any point is picking what kind of artwork is being attached, and they select the front cover, if this option is enabled, that front artwork will automatically be embedded into the media files of that album.
 * `[-a / -d]`, The attachment file(s), pick one but not both
   * `-a`, Short for attachment, this is the path to the attachment that is to be attached.
@@ -69,12 +71,17 @@ File 2: back.jpg (D:\artwork\back.jpg) - Please pick the appropriate artwork typ
 File 3: logo.jpg (D:\artwork\logo.jpg) - Please pick the appropriate artwork type:
     front, back, leaflet, media, artist, during_recording, during_performance, artist_logo, other
     Pick one: artist_logo
-File 4: humbug.log (D:\artwork\logfile.log) - Log file detected
+File 4: am.jpg (D:\artwork\am.jpg) - Please pick the appropriate artwork type:
+	front, back, leaflet, media, artist, during_recording, during_performance, artist_logo, other
+	Pick one: artist
+File 5: humbug.log (D:\artwork\logfile.log) - Log file detected
+
 Library query had 1 result.
 Arctic Monkeys - Humbug
     Attached folder.jpg (renamed from "front.jpg", stored as "D:\music\Arctic Monkeys\Humbug\folder.jpg")
     Attached back.jpg (stored as "D:\music\Arctic Monkeys\Humbug\artwork\back.jpg")
     Attached artist_logo.jpg (renamed from "logo.jpg", stored as "D:\music\Arctic Monkeys\Humbug\artwork\logo.jpg")
+	Attached artist.jpg (renamed from "am.jpg", stored as "D:\music\Arctic Monkeys\artist.jpg")
     Attached Humbug.log (renamed from "logfile.log", stored as "D:\music\Arctic Monkeys\Humbug\Humbug.log")
 
 C:\Users\Joe>
