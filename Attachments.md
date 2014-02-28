@@ -56,7 +56,7 @@ For cases other than artwork, we can account for a few of them. Common files wou
   * `-a`, Short for attachment, this is the path to the attachment that is to be attached.
   * `-d`, Short for directory, this allows the user to attach all files located within a directory. Beets will parse each one individually, as if the user had used the single-file version of the command over and over again for each file in the directory.
 
-###Examples
+####Examples
 Due to limitations of markdown, code blocks cannot contain bold text. When beets asks the user to pick the appropriate artwork type, each option will have bold letter which indicate what letters to use in order to select that type, exactly how the importer works now.
 ```
 C:\Users\Joe> beet attach -ae -d "D:\artwork\" "humbug"
@@ -85,4 +85,47 @@ Arctic Monkeys - Humbug
     Attached Humbug.log (renamed from "logfile.log", stored as "D:\music\Arctic Monkeys\Humbug\Humbug.log")
 
 C:\Users\Joe>
+```
+
+Some modification to the `beet list` function would also be necessary. Here is a suggested modification:
+
+`beet list [-apf] --attachments QUERY`
+
+The extra `--attachments` flag would let the list command know that we're looking for associated files to albums, rather than singletons/albums themselves. This would print a list of all albums meeting the query.
+
+```
+C:\Users\Joe> beet list --attachments "arctic monkeys"
+Found 2 entries which match supplied query.
+1) Arctic Monkeys - Favourite Worst Nightmare
+2) Arctic Monkeys - Humbug
+Please specify which entry you'd like to see attachment data on: 
+```
+The user then specifies which number entry they'd like to view the data on. They enter the corresponding number, and all attachment data is printed. The only issue I'm seeing with this is that inherently, the `beet list` command does nothing other than list items, as it should. We do need some way to edit the attachments, so in this instance I've suggested that the command, after listing attachments, asks the user if they'd like to edit any of it. This may be a bad idea, or may be the only convenient way to do it. Not quite sure at this point.
+```
+Please specify which entry you'd like to see attachment data on: 2
+Found 5 attachments.
+1) folder.jpg (Front cover art, stored as "D:\music\Arctic Monkeys\Humbug\folder.jpg")
+2) back.jpg (Back cover art, stored as "D:\music\Arctic Monkeys\Humbug\artwork\back.jpg")
+3) artist_logo.jpg (Artist logo, stored as "D:\music\Arctic Monkeys\Humbug\artwork\logo.jpg")
+4) artist.jpg (Artist/band image, stored as "D:\music\Arctic Monkeys\artist.jpg")
+5) Humbug.log (Ripping log, stored as "D:\music\Arctic Monkeys\Humbug\Humbug.log")
+Would you like to edit any attachment data? (y\N): y
+Please specify an attachment number to edit (or q to quit): 1
+
+Selected front cover art (folder.jpg, D:\music\Arctic Monkeys\Humbug\folder.jpg"). What would you like to do?
+	rename, move, convert, type, un-attach, delete
+	Pick one: rename
+	Pick a new name for "folder.jpg": artwork.jpg
+	Renamed "folder.jpg" to "artwork.jpg" (D:\music\Arctic Monkeys\Humbug\artwork.jpg").
+Would you like to return to the attachments list? (Y\n): Y
+
+Found 5 attachments.
+1) artwork.jpg (Front cover art, stored as "D:\music\Arctic Monkeys\Humbug\artwork.jpg")
+2) back.jpg (Back cover art, stored as "D:\music\Arctic Monkeys\Humbug\artwork\back.jpg")
+3) artist_logo.jpg (Artist logo, stored as "D:\music\Arctic Monkeys\Humbug\artwork\logo.jpg")
+4) artist.jpg (Artist/band image, stored as "D:\music\Arctic Monkeys\artist.jpg")
+5) Humbug.log (Ripping log, stored as "D:\music\Arctic Monkeys\Humbug\Humbug.log")
+Please specify an attachment number to edit (or q to quit): q
+
+C:\Users\Joe> 
 ```
