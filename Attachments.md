@@ -1,27 +1,28 @@
 Here, we'll design the oft-requested **attachments** feature (see [#111](https://github.com/sampsyo/beets/issues/111)).
 
-## Important use cases
+## Use Cases
 
+#### Importing
 Upon import of audio files into the Beets library, users may wish to...
 
 * Move the accompanying .log file into the same directory as the imported audio files.
 * Move the accompanying .CUE file into the same directory as the imported audio files.
-* Move album artwork associated with the audio files.
-  * There could be multiple image files.
+* Move album artwork associated with the audio files There could be multiple image files.
 * Have the ability to move arbitrary files associated with the audio files, by way of a prompt questioning the user whether or not to import 'file-x.x' or by way of user declaration in an optional command, "include files of .xx".
 * Declare a white list of file extensions they wish to import with the audio files.
-* Support sub-directories
+* Get files by recursivley searching sub-directories
 * Enable copy/move of Artist level images to corresponding Artist in beets structure, that is if pinkfloyd.jpg is present in the pink floyd artist folder move it to the pink floyd root level in the beets output
-* Be able to query the database to see all albums with attachments and those without. ie. Find all albums without a .log file (so a user can re-rip those albums, for example).
-* Track the attachments in the database
-  * Move the attachments (should attachments be allowed to be stored anywhere other than the album folder, or can we think of an example in which the user would want to associate an attachment with an album that would need to be stored elsewhere?)
-  * Rename the attachments
-  * Ability to query the database to see which attachments exist and where
 
-## Optional use cases
+#### Querying and Modifying
+* Track the attachments in the database
+* Query the database to see all albums with attachments and those without. ie. Find all albums without a .log file (so a user can re-rip those albums, for example).
+* Move the attachments (should attachments be allowed to be stored anywhere other than the album folder, or can we think of an example in which the user would want to associate an attachment with an album that would need to be stored elsewhere?)
+* Rename the attachments
+
+#### Optional
 * A configuration option to convert auto-downloaded image formats to the preferred format of the user (jpg/png) would allow for easy standardization in filetypes. (Does this feature belong in the attachments section?)
 * Incorporate a log checker function to be able to see a list of all "100% Accurate Rip" Logs and those that aren't 100%.
-  * This becomes a small issue when renaming files. The log files will look for certain filenames and will score less than 100% because beets has renamed them. During discussion, it seems that the renaming is and should be the desired effect, and that the log file will have to stay the way it is, at less than 100.
+* This becomes a small issue when renaming files. The log files will look for certain filenames and will score less than 100% because beets has renamed them. During discussion, it seems that the renaming is and should be the desired effect, and that the log file will have to stay the way it is, at less than 100.
 * Convert cue sheets / log files to UTF-8.
 * If a log or cue file is found, rename the file to $artist - $album.cue/log or other given variables names.
 * If several images are present in the original folder, put them in an "artwork" directory in the new library folder (front.jpg, back.jpg, cd.jpg). This however, may cause an issue with media players that rely on an artwork file in the same directory as the files being played.
@@ -38,23 +39,23 @@ Beets would need new functionality to cover the above use cases, this is a list 
 ## CLI Overview
 Here's a general way that the CLI could be organized. Please feel free to edit this as necessary, as it's very much a work in progress.
 
-`beet import -attachments="jpg,cue,log"`
+`beet import --attachments=jpg,cue,log`
 
-A slight modification to the existing import function would be necessary, and would be largely preferred to using an attach command and doing everything manually. When importing normally, beets will also be scanning for files with extensions meeting those specified with the `-attachments` flag. If they are found, then they would be attached to the album exactly as if they were run through the `beet attach` command that follows.
+A slight modification to the existing import function would be necessary, and would be largely preferred to using an attach command and doing everything manually. When importing normally, beets will also be scanning for files with extensions meeting those specified with the `--attachments` flag. If they are found, then they would be attached to the album exactly as if they were run through the `beet attach` command that follows.
 
-`beet attach [-cpre] [-i / -d] ATTACHMENT QUERY `
+`beet attach [-cpel] ATTACHMENT QUERY `
 
-This command will take a file or directory, and then attach it to the album(s) meeting the supplied query. All non-image files will be attached normally. In the case of an image file (jpg/png), beets will assume that they are some kind of artwork (front cover or otherwise), and then prompt the user to enter what kind of artwork they're supplying. Based on the wikipedia page [here](http://en.wikipedia.org/wiki/ID3#ID3v2_Embedded_Image_Extension), there are a lot of different embedded image types ID3V2 supports that we should support. All artwork other than the front cover should be stored in an 'artwork' subdirectory in the album folder. The exception to this is artist images. ID3v2 has an 'artist image' specification, and if the user, when prompted, selects the 'artist' option, the file will be placed in the artist directory, above the album directory as 'artist.jpg'. 
+If ATTACHEMENT is a file attach it to all the albums matching the supplied query. If ATTACHMENT is a directory attach each file contained in the directory or its subdirectories to the albums matching the query.
+
+If the `-l, --local` option is given it resolves ATTACHEMENT relative to the albums’ base directory. This means that for any album matching the query the file `$albumpath/ATTACHMENT` is attached to the album. Here `$albumpath` is the path to the directory containing all the album tracks. It is currently also used by the coverart path.
+
+All non-image files will be attached normally. In the case of an image file (jpg/png), beets will assume that they are some kind of artwork (front cover or otherwise), and then prompt the user to enter what kind of artwork they're supplying. We should support all the [different image types](http://en.wikipedia.org/wiki/ID3#ID3v2_Embedded_Image_Extension) that are defined by ID3v2. All artwork other than the front cover should be stored in an 'artwork' subdirectory in the album folder. The exception to this is artist images. ID3v2 has an 'artist image' specification, and if the user, when prompted, selects the 'artist' option, the file will be placed in the artist directory, above the album directory as 'artist.jpg'. 
 
 For cases other than artwork, we can account for a few of them. Common files would be `.log` files and `.cue` files. Beets can be on the lookout for these and rename as necessary (or as specified by user in `config.yaml`).
 
 * `-c`, Copies the given attachment instead of moving it from its source location.
 * `-p`, Pretend to attach everything, but don't actually modify anything.
-* `-r`, Recursively search the given directory. If the `-a` flag is used, then this would be ignored.
 * `-e`, If the user at any point is picking what kind of artwork is being attached, and they select the front cover, if this option is enabled, that front artwork will automatically be embedded into the media files of that album.
-* `[-a / -d]`, The attachment file(s), pick one but not both
-  * `-a`, Short for attachment, this is the path to the attachment that is to be attached.
-  * `-d`, Short for directory, this allows the user to attach all files located within a directory. Beets will parse each one individually, as if the user had used the single-file version of the command over and over again for each file in the directory.
 
 ####Examples
 Due to limitations of markdown, code blocks cannot contain bold text. When beets asks the user to pick the appropriate artwork type, each option will have bold letter which indicate what letters to use in order to select that type, exactly how the importer works now.
