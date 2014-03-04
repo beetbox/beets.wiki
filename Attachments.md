@@ -39,9 +39,13 @@ Beets would need new functionality to cover the above use cases, this is a list 
 ## CLI Overview
 Here's a general way that the CLI could be organized. Please feel free to edit this as necessary, as it's very much a work in progress.
 
+#### `import`
+
 `beet import --attachments=jpg,cue,log`
 
 A slight modification to the existing import function would be necessary, and would be largely preferred to using an attach command and doing everything manually. When importing normally, beets will also be scanning for files with extensions meeting those specified with the `--attachments` flag. If they are found, then they would be attached to the album exactly as if they were run through the `beet attach` command that follows.
+
+#### `attach`
 
 `beet attach [-cpel] ATTACHMENT QUERY `
 
@@ -57,7 +61,21 @@ For cases other than artwork, we can account for a few of them. Common files wou
 * `-p`, Pretend to attach everything, but don't actually modify anything.
 * `-e`, If the user at any point is picking what kind of artwork is being attached, and they select the front cover, if this option is enabled, that front artwork will automatically be embedded into the media files of that album.
 
-####Examples
+#### `coverart`
+
+`beet coverart [-f FORMAT] [-t TYPE] QUERY`
+
+List the coverart attachments for albums or items matching `QUERY`.
+
+* `-f FORMAT` specifies a [template string](http://beets.readthedocs.org/en/latest/reference/pathformat.html) for the output similar to the list command.
+
+* `-t TYPE` restrict the output to images with the given cover art type. `TYPE` is one of the names for [ID3v2 cover art types](http://en.wikipedia.org/wiki/ID3#ID3v2_Embedded_Image_Extension).
+
+`beet coverart [-l] -a IMAGE -t TYPE QUERY`
+
+Attach the file `IMAGE` to each album matching `QUERY` and move it to the correct location. If the `-l` flag is present interpret `IMAGE` as a path relative to the each albums directory. This is the same as for the [attach command](#wiki-attach).
+
+#### Example
 Due to limitations of markdown, code blocks cannot contain bold text. When beets asks the user to pick the appropriate artwork type, each option will have bold letter which indicate what letters to use in order to select that type, exactly how the importer works now.
 ```
 C:\Users\Joe> beet attach -ae -d "D:\artwork\" "humbug"
