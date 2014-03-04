@@ -73,9 +73,26 @@ List the cover art attachments for albums or items matching `QUERY`.
 
 * `-n` inverts the result. It lists all albums or items matching `QUERY` that do *not* have a cover art attachment. If the type option is present it only shows the items that do not have a cover art attachment of type `TYPE`.
 
-`beet coverart [-l] -a IMAGE -t TYPE QUERY`
+`beet coverart [-le] -a IMAGE [-i | -t TYPE] QUERY`
 
-Attach the file `IMAGE` to each album matching `QUERY` and move it to the correct location. If the `-l` flag is present interpret `IMAGE` as a path relative to the each albums directory. This is the same as for the [attach command](#wiki-attach).
+Attach the file `IMAGE` to each album matching `QUERY` and move it to the correct location. If `IMAGE` is a directory, import all image files in that directory as cover art.
+
+* If the `-l` flag is present interpret `IMAGE` as a path relative to the each albums directory. This is the same as for the [attach command](#wiki-attach).
+
+* With the `-i, --interactive` flag, the command interactively asks the user whether a file should be attached an what its type should be.
+
+* `-e, --embed` Write added cover art to tags.
+
+```
+$ beet coverart -e -i -a /artwork/directory humbug
+Attaching /artwork/directory/front.jpg. Please pick the appropriate artwork type:
+    front, back, leaflet, media, artist, during_recording, during_performance, artist_logo, other
+    Pick one: front
+    Embedding artwork into tags... success. 10 files embedded.
+Attaching /artwork/directory/back.jpg. Please pick the appropriate artwork type:
+    front, back, leaflet, media, artist, during_recording, during_performance, artist_logo, other
+    Pick one: back
+    Embedding artwork into tags... success. 10 files embedded.
 
 The location to store covert may be customized by the configuration
 ```yaml
@@ -84,37 +101,14 @@ coverart:
      front: $albumpath/cover
      back: $albumpath/cover-back
 ```
-
-#### Example
-Due to limitations of markdown, code blocks cannot contain bold text. When beets asks the user to pick the appropriate artwork type, each option will have bold letter which indicate what letters to use in order to select that type, exactly how the importer works now.
+We also might want to give heuristics for mapping file names to types using regular expressions.
+```yaml
+  types:
+     "(front|cover|folder)": front
+     "back": back
 ```
-C:\Users\Joe> beet attach -ae -d "D:\artwork\" "humbug"
-Searching "D:\artwork", found 4 files.
-File 1: front.jpg (D:\artwork\front.jpg) - Please pick the appropriate artwork type:
-    front, back, leaflet, media, artist, during_recording, during_performance, artist_logo, other
-    Pick one: front
-    Front cover specified and -e flag enabled, embedding artwork... success. 10 files embedded.
-File 2: back.jpg (D:\artwork\back.jpg) - Please pick the appropriate artwork type:
-    front, back, leaflet, media, artist, during_recording, during_performance, artist_logo, other
-    Pick one: back
-File 3: logo.jpg (D:\artwork\logo.jpg) - Please pick the appropriate artwork type:
-    front, back, leaflet, media, artist, during_recording, during_performance, artist_logo, other
-    Pick one: artist_logo
-File 4: am.jpg (D:\artwork\am.jpg) - Please pick the appropriate artwork type:
-	front, back, leaflet, media, artist, during_recording, during_performance, artist_logo, other
-	Pick one: artist
-File 5: humbug.log (D:\artwork\logfile.log) - Log file detected
 
-Library query had 1 result.
-Arctic Monkeys - Humbug
-    Attached folder.jpg (renamed from "front.jpg", stored as "D:\music\Arctic Monkeys\Humbug\folder.jpg")
-    Attached back.jpg (stored as "D:\music\Arctic Monkeys\Humbug\artwork\back.jpg")
-    Attached artist_logo.jpg (renamed from "logo.jpg", stored as "D:\music\Arctic Monkeys\Humbug\artwork\logo.jpg")
-	Attached artist.jpg (renamed from "am.jpg", stored as "D:\music\Arctic Monkeys\artist.jpg")
-    Attached Humbug.log (renamed from "logfile.log", stored as "D:\music\Arctic Monkeys\Humbug\Humbug.log")
-
-C:\Users\Joe>
-```
+#### Examples
 
 Some modification to the `beet list` function would also be necessary. Here is a suggested modification:
 
