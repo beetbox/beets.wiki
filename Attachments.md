@@ -93,6 +93,7 @@ Attaching /artwork/directory/back.jpg. Please pick the appropriate artwork type:
     front, back, leaflet, media, artist, during_recording, during_performance, artist_logo, other
     Pick one: back
     Embedding artwork into tags... success. 10 files embedded.
+```
 
 The location to store covert may be customized by the configuration
 ```yaml
