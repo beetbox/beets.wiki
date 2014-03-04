@@ -63,17 +63,27 @@ For cases other than artwork, we can account for a few of them. Common files wou
 
 #### `coverart`
 
-`beet coverart [-f FORMAT] [-t TYPE] QUERY`
+`beet coverart [-f FORMAT] [-n] [-t TYPE] QUERY`
 
-List the coverart attachments for albums or items matching `QUERY`.
+List the cover art attachments for albums or items matching `QUERY`.
 
 * `-f FORMAT` specifies a [template string](http://beets.readthedocs.org/en/latest/reference/pathformat.html) for the output similar to the list command.
 
 * `-t TYPE` restrict the output to images with the given cover art type. `TYPE` is one of the names for [ID3v2 cover art types](http://en.wikipedia.org/wiki/ID3#ID3v2_Embedded_Image_Extension).
 
+* `-n` inverts the result. It lists all albums or items matching `QUERY` that do *not* have a cover art attachment. If the type option is present it only shows the items that do not have a cover art attachment of type `TYPE`.
+
 `beet coverart [-l] -a IMAGE -t TYPE QUERY`
 
 Attach the file `IMAGE` to each album matching `QUERY` and move it to the correct location. If the `-l` flag is present interpret `IMAGE` as a path relative to the each albums directory. This is the same as for the [attach command](#wiki-attach).
+
+The location to store covert may be customized by the configuration
+```yaml
+coverart:
+  store:
+     front: $albumpath/cover
+     back: $albumpath/cover-back
+```
 
 #### Example
 Due to limitations of markdown, code blocks cannot contain bold text. When beets asks the user to pick the appropriate artwork type, each option will have bold letter which indicate what letters to use in order to select that type, exactly how the importer works now.
