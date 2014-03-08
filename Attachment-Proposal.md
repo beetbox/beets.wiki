@@ -1,4 +1,4 @@
-This is a proposal for implementing attachments in beet [as](https://github.com/sampsyo/beets/wiki/Attachments) [requested](https://github.com/sampsyo/beets/issues/111) [here](https://github.com/sampsyo/beets/issues/559).  Implementation is done in the [attachment branch][]. If you would like to contribute open a PR or add you use case to [the wiki](https://github.com/sampsyo/beets/wiki)
+This is a proposal for implementing attachments in beet [as](https://github.com/sampsyo/beets/wiki/Attachments) [requested](https://github.com/sampsyo/beets/issues/111) [here](https://github.com/sampsyo/beets/issues/559).  Implementation is done in the [attachment branch][]. If you would like to contribute open a PR or add your use case to [the wiki](https://github.com/sampsyo/beets/wiki).
 
 The guiding principle of this proposal is to specify simple yet extendable core funcionality. This means that beets itself will not know whether an attachment is cover art, a rip log, or a text file containing lyrics.  Instead it will the responsibility of plugins to provide this the handling of the different types.
 
