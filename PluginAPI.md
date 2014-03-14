@@ -1,19 +1,25 @@
 Plugin API Overhaul
 ===================
 
-A number of warts have developed on the plugin API.
+There are a number of problems with beets' plugin API that need to be addressed in a refactoring release.
 
-**Stop using a namespace package for plugins.** This is causing headaches because [pip-installed packages have problems with namespace packages][pipbug]. [Flask has moved away from a flaskext package][flaskfix], so it might be wise to use Armin's example there. Plugins should be called `beets_X` or, for plugins distributed as part of beets, `beets.plugin.X`.
 
-    __import__('beets.plug.{}'.format(...)) # built-in
-    modname = 'beets_{}'.format(...)
-    import imp
-    
-        imp.find_module(modname, pluginpaths) # on path
+Plugins are Singletons
+----------------------
 
-    imp.find_module(modname) # installed in Python tree
+It's very confusing that so many aspects of plugins happen at the level of the class itself. It would be much more natural for plugins to be treated as singletons, using `self` to store data.
 
-**Use instances instead of classes.** It's very confusing that so many aspects of plugins happen at the level of the class itself. It would be much more natural for plugins to be treated as singletons, using `self` to store data. Use Trac's trick to force singleton usage -- `__init__` called twice returns an existing instance. 
+A couple of plugins (e.g., ihate) actually implement singleton-like behavior: they ensure that only a single instance of the class is created and then use that object for all their work.
+
+### The Plan
+
+We should essentially enshrine this behavior: get rid of all class methods and class-level attributes and replace them with instance-level behaviors.
+
+This dovetails well with the unification of events and data-collection (event handlers will be implemented as methods). See the next topic.
+
+### Singleton Implementation Implementation
+
+For convenience/cleanliness, we can use Trac's trick to force singleton usage -- `__init__` called twice returns an existing instance. 
 
     class BeetsPlugin(object):
         _instance = None
@@ -29,8 +35,47 @@ A number of warts have developed on the plugin API.
             plugin_classes.append(obj)
     plugin_instances = [cls() for cls in plugin_classes]
 
-Now we can **abandon decorators** for events and the like. Everything should be an ordinary method on the plugin class. And stuff like `commands()` should not be a method; it should be a field on the object.
+One writeup on about this kind of approach: http://martyalchin.com/2008/jan/10/simple-plugin-framework/
 
-... still not sure about stuff like `item_fields` and `template_funcs`. Decorators seem alright for them, and assigning to self.* is somewhat cumbersome... all of that would have to go in `__init__`?
 
-At the same time, I would like to **move away from `optparse`**. In particular, [Argh](http://packages.python.org/argh/) is a *really* clean-looking wrapper for the newer `argparse`. To use it, however, we'll need to do something horrible to monkey-patch 2.7's argparse to support aliases. I wrote the patch that adds alias support in 3.2, but it is not backported to 2.7: http://hg.python.org/cpython/rev/4c0426261148/
+Everything is a Method
+----------------------
+
+The current plugin API suffers from a lot of asymmetry. Some aspects are special methods on the `BeetsPlugin` class; some aspects are event handlers and need registration via a decorator or explicit call; some are attributes set on the object in its `__init__` method. This leads to a confusing interface for developers and unnecessarily complicated logic on our end.
+
+We should make *everything* into a method on `BeetsPlugin`. Core beets will invoke these methods with loose binding, akin to the current event system, like `plugins.send('foo')`. The `plugins.py` logic will introspect each plugin object to see whether it has the `foo` method; if so, it calls this method. Crucially, the results from all of these calls are gathered together and returned to the call in core, so `send('foo')` returns a list of responses to the `foo` event.
+
+Now, for example, a plugin can just write `def pluginload(self):` to respond to the `pluginload` event instead of needing to explicitly register the handler. The `commands` method used by many plugins stays the same.
+
+
+Boilerplate-Reducing Base Classes
+---------------------------------
+
+Lots of plugins have very similar logic. We can help simplify these plugins, make them more full-featured, and avoid common bugs by providing subclasses of `BeetsPlugin` that provide common functionality.
+
+First, a good portion of our plugins are metadata fetchers (fetchart, lyrics, lastgenre, echonest, replaygain, ...). These plugins *all* need to:
+
+* Add an import hook to run automatically
+* Provide an `auto` option to disable the import hook
+* Provide a command for fetching explicitly, which takes a query and has a few standard options (`--force`, `--nowrite`, etc.)
+
+There's no reason for every plugin to re-implement this boilerplate.
+
+Similarly, we should also provide a base class for matching sources (e.g., discogs and amazon).
+
+
+Other Possibilities
+-------------------
+
+**Stop using a namespace package for plugins.** This is causing headaches because [pip-installed packages have problems with namespace packages][pipbug]. [Flask has moved away from a flaskext package][flaskfix], so it might be wise to use Armin's example there. Plugins should be called `beets_X` or, for plugins distributed as part of beets, `beets.plugin.X`.
+
+    __import__('beets.plug.{}'.format(...)) # built-in
+    modname = 'beets_{}'.format(...)
+    import imp
+    
+        imp.find_module(modname, pluginpaths) # on path
+
+    imp.find_module(modname) # installed in Python tree
+
+
+We could eventually **move away from `optparse`**. In particular, [Argh](http://packages.python.org/argh/) is a *really* clean-looking wrapper for the newer `argparse`. To use it, however, we'll need to do something horrible to monkey-patch 2.7's argparse to support aliases. I wrote the patch that adds alias support in 3.2, but it is not backported to 2.7: http://hg.python.org/cpython/rev/4c0426261148/
