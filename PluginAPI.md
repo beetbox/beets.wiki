@@ -37,6 +37,9 @@ For convenience/cleanliness, we can use Trac's trick to force singleton usage --
 
 One writeup on about this kind of approach: http://martyalchin.com/2008/jan/10/simple-plugin-framework/
 
+#### @geigerzaehler’s thoughts on singletons
+
+There is no intrinsic reason for plugins to be singletons. We rather want a single instance of a plugin per plugin registry. It is therefore better to enforce the singleton behaviour in the [plugin registry](https://github.com/geigerzaehler/beets/blob/plugin-registry/beets/plugins.py#L245) itself.
 
 Everything is a Method
 ----------------------
