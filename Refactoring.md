@@ -1,6 +1,8 @@
 Refactoring Plans
 =================
 
+The Plugin API has [a separate page](https://github.com/sampsyo/beets/wiki/PluginAPI).
+
 Smaller, Nearer-Term Changes
 ----------------------------
 
