@@ -1,7 +1,7 @@
 Plugin API Overhaul
 ===================
 
-There are a number of problems with beets' plugin API that need to be addressed in a refactoring release.
+There are a number of problems with beets' plugin API that need to be addressed in a refactoring release. Implementation is currently in progress in [an issue](https://github.com/sampsyo/beets/wiki/PluginAPI).
 
 
 Plugins are Singletons
@@ -49,6 +49,38 @@ The current plugin API suffers from a lot of asymmetry. Some aspects are special
 We should make *everything* into a method on `BeetsPlugin`. Core beets will invoke these methods with loose binding, akin to the current event system, like `plugins.send('foo')`. The `plugins.py` logic will introspect each plugin object to see whether it has the `foo` method; if so, it calls this method. Crucially, the results from all of these calls are gathered together and returned to the call in core, so `send('foo')` returns a list of responses to the `foo` event.
 
 Now, for example, a plugin can just write `def pluginload(self):` to respond to the `pluginload` event instead of needing to explicitly register the handler. The `commands` method used by many plugins stays the same.
+
+##### Decorators and boilerplate code
+
+The method approach might however lead to boilerplate code when multiple functions use one plugin hook. Consider for example a plugin that wants to add two template functions. This would require the following implementation
+```python
+class MyPlugin(BeetsPlugin):
+    def template_functions(self):
+        return {
+           'a': self.template_function_a,
+           'b': self.template_function_b
+        }
+     def template_function_a(self):
+         pass
+     def template_function_b(self):
+         pass
+```
+Naturally we would like to use decorators for the template functions to make this more idiomatic.
+Unfortunately they are not powerful enough to solve this. We need to resort to some hackery.
+```python
+def template_function(func):
+    func.__template_function = True
+    return func
+
+class BeetsPlugin(object):
+    def template_functions(self):
+        functions = {}
+        for method in self.__class__.__dict__.values():
+            if hasattr(method, '__template_function'):
+                name = method.__name__
+                functions[name] = getattr(self, name)
+        return functions
+```
 
 
 Boilerplate-Reducing Base Classes
