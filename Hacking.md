@@ -6,8 +6,7 @@ The easiest way to get started with the latest beets source is to use [pip](http
       -- or --
     $ pip install -e hg+https://bitbucket.org/adrian/beets#egg=beets
 
-(To install into a virtualenv, provide the `-e` option to
-pip.) If you already have a released version of beets installed, you may need to
+If you already have a released version of beets installed, you may need to
 remove it first by typing `pip uninstall beets`. The pip command above will put
 the beets source in a `src/beets` directory and install the `beet` CLI script to
 a standard location on your system. You may want to use the `--src` option to specify
