@@ -2,10 +2,10 @@
 
 Stores the key in the following tags
 
-* ID3: TKEY frame
-* WMA/ASF: WM/InitialKey
-* MPEG-4: com.apple.iTunes:initialkey atom
-* others: INITALKEY
+* ID3: `TKEY` frame
+* WMA/ASF: `WM/InitialKey`
+* MPEG-4: `com.apple.iTunes:initialkey` atom
+* others: `INITALKEY`
 
 using the following values
 
@@ -14,4 +14,7 @@ using the following values
 
 ### Echonest
 
-Returns 'key' as an integer from the API, mapping 0,1,...,11 to C,C#,...B.
+Provides `key` and `mode` info. `key` is an integer mapping 0,1,...,11 to C,C#,...B. `mode` is an integer; `0` for "minor", `1` for "major".
+
+See the [Echonest API Docs](http://developer.echonest.com/docs/v4/song.html).
+
