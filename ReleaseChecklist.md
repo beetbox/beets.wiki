@@ -3,7 +3,7 @@ This is a to-do list for every new release.
 # Verification
 
   * `pylint -E beets` to check for errors.
-  * Run all unit tests (`tox`).
+  * Run all unit tests (`tox` or `detox`).
   * Version number bump:
      * `setup.py`
      * `__version__` in root module
@@ -15,13 +15,10 @@ This is a to-do list for every new release.
   * Add release date to the changelog.
   * Spell-check with [codespell](https://github.com/lucasdemarchi/codespell):
     `./codespell.py -q2 ~/beets`
-  * Try all the basic built-in commands on an existing _large_
-    library. Import some music, with autotagging both on (the default) and
-    off (`-A`).
 
 # Release
 
-  * Tag the revision in Mercurial (`hg tag v1.X.Y`).
+  * Tag the revision (`hg tag v1.X.Y` or `git tag v1.X.Y`).
   * Submit to PyPI: 
       * Using Setuptools: `python setup.py sdist upload`
       * Or [Twine](https://github.com/dstufft/twine): `twine upload dist/beets-1.X.Y.tar.gz`, along with the eventual [Wheel](http://wheel.readthedocs.org/)
