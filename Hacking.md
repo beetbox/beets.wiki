@@ -32,7 +32,7 @@ is used by both users and developers on the project. Or hang out in the #beets
 IRC channel on Freenode.
 
 
-## Contributing as a Non-Programmer
+### Contributing as a Non-Programmer
 
 You can help out with the beets project even if you're not a Python hacker! Here
 are a few ideas:
@@ -55,7 +55,7 @@ are a few ideas:
 [docs]: http://beets.readthedocs.org/
 
 
-## Contributing Code
+### Contributing Code
 
 If you're interested in helping with the project, the best thing to do is to find something you want beets to do but it doesn't currently do and implement it. Here are some places to get started:
 
