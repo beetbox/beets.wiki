@@ -39,26 +39,38 @@ are a few ideas:
 
 * Promote beets! Help get the word out by telling your friends, writing a blog
   post, or discussing it on a forum you frequent.
-* Improve the Web site. [Beets' current site](http://beets.radbox.org/) is
-  pretty basic. If you have design expertise, consider contributing a
-  new homepage for the project.
+* Improve the [documentation][docs]. It's incredibly easy to contribute here:
+  just find a page you want to modify and hit the "Edit on GitHub" button in
+  the upper-right. You can automatically send us a pull request for your
+  changes.
 * GUI design. For the time being, beets is a command-line-only affair. But
   that's mostly because I don't have any great ideas for what a good GUI
   should look like. If you have those great ideas, please get in touch.
-* Benchmarks. I'd like to have a consistent way of measuring speed
+* Benchmarks. We'd like to have a consistent way of measuring speed
   improvements in beets' tagger and other functionality as well as a way of
   comparing beets' performance to other tools. You can help by compiling a
   library of freely-licensed music files (preferably with incorrect metadata)
   for testing and measurement.
 
+[docs]: http://beets.readthedocs.org/
+
+
+## Contributing Code
+
+If you're interested in helping with the project, the best thing to do is to find something you want beets to do but it doesn't currently do and implement it. Here are some places to get started:
+
+* We maintain a set of [feature requests marked as "bite-sized"][bitesize]. These are issues that would serve as a good introduction to the codebase. Claim one and start exploring!
+* We need help getting the style of the codebase [consistent with our style checking tool](https://github.com/sampsyo/beets/issues/669). Help clean up our messy code.
+* Our [test coverage](https://coveralls.io/r/sampsyo/beets) is somewhat low. You can help out by finding low-coverage modules on Coveralls and adding new tests.
+
+[bitesize]: https://github.com/sampsyo/beets/issues?labels=bitesize
+
 
 ## The Code
 
-The [[Architecture]] page serves as an introduction to beets' design.
-For more details, the docstrings in the code should be somewhat elucidating.
-Type `pydoc beets.ui`, for instance, to get information about the UI module.
+The documentation has an [API documentation section][apidocs] that serves as an introduction to beets' design. There's also an [[Architecture]] page on this wiki.
 
-There are always interesting problems (both features and bugs) to work on in the [issue tracker](https://github.com/sampsyo/beets/issues).
+[apidocs]: http://beets.readthedocs.org/en/latest/dev/api.html
 
 ### Coding Conventions
 
