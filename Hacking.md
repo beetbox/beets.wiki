@@ -62,9 +62,10 @@ If you're interested in helping with the project, the best thing to do is to fin
 * We maintain a set of [feature requests marked as "bite-sized"][bitesize]. These are issues that would serve as a good introduction to the codebase. Claim one and start exploring!
 * We need help getting the style of the codebase [consistent with our style checking tool](https://github.com/sampsyo/beets/issues/669). Help clean up our messy code.
 * Our [test coverage](https://coveralls.io/r/sampsyo/beets) is somewhat low. You can help out by finding low-coverage modules on Coveralls and adding new tests.
+* Do you use Windows or have access to a box where you can? Our [test suite currently fails on Windows][wintests]. You can help by running the test suite, finding a failing test, and fixing the test or the code. If you can think of Windows-specific behavior to test, add that too!
 
 [bitesize]: https://github.com/sampsyo/beets/issues?labels=bitesize
-
+[wintests]: https://github.com/sampsyo/beets/issues/670
 
 ## The Code
 
