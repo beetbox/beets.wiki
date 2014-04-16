@@ -2,13 +2,7 @@ This is a to-do list for every new release.
 
 # Verification
 
-  * `pylint -E beets` to check for errors.
-  * Run all unit tests (`tox` or `detox`).
-  * Version number bump:
-     * `setup.py`
-     * `__version__` in root module
-     * `docs/conf.py`
-     * `docs/changelog.rst`
+  * Run all the tests (`tox` or `detox`).
   * Check that `setup.py` is up to date (dependencies, version number, packages, etc).
   * Check that the changelog is up to date and includes a human-readable summary
     paragraph.
@@ -25,6 +19,11 @@ This is a to-do list for every new release.
       * Ensure we can install from PyPI: `~/venv/bin/pip install beets`.
   * Tag and release dependent subprojects: [pyacoustid][], [audioread][], (bluelet, confit, mediafile, ...)
   * Paste the changelog into a [GitHub release][].
+  * Version number bump for the next version:
+     * `setup.py`
+     * `__version__` in root module
+     * `docs/conf.py`
+     * `docs/changelog.rst`
 
 [pyacoustid]: https://github.com/sampsyo/pyacoustid
 [audioread]: https://github.com/sampsyo/audioread
