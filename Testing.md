@@ -1,37 +1,24 @@
 ## Running the Tests
 
-If you have [nose](http://somethingaboutorange.com/mrl/projects/nose/), just run
-`nosetests` in the beets repository. Otherwise, `cd test` and then
-`./testall.py`.
+The usual way to run the tests is with [nose](https://nose.readthedocs.org/en/latest/). Just type `nosetests` in the beets repository.
 
-## Needs testing
+To run the tests for multiple Python versions, compile the docs, and check style, use [tox](http://tox.readthedocs.org). Just type `tox` or use something like `tox -e py27` to test a specific configuration. [detox](https://pypi.python.org/pypi/detox/) makes this go faster.
 
-  * library options
-  * browsing functions (artists, albums, items) AND their naive implementations
-  * MusicBrainz -- need to mock the web service. [This
-    version](http://code.google.com/p/beets/source/detail?r=28db18222b5589f2b49007db6a3dcefac0b705a2)
-    has some tests that should be reinstated once the WS is mocked out.
-  * UI code -- this breaks all the time. Need a good way to mock the filesystem.
+Other ways to run the tests:
 
-## Refinements
+* `python setup.py test` (although log messages are not silenced)
+* `cd test ; python testall.py` (ditto)
+* [py.test](http://pytest.org)
 
-It would be nice to get rid of the `rsrc` directory with all the sample files in
-it and instead just include the relevant metadata somewhere. A nice mock
-filesystem would also be convenient.
-
-It would be awesome to enable [parallel test execution in nose](http://readthedocs.org/docs/nose/en/latest/doc_tests/test_multiprocess/multiprocess.html).
-
-There's a tool called [cram](https://bitheap.org/cram/) that looks useful for acceptance testing of CLI interactions.
+You can also see the latest test results [on Travis](https://travis-ci.org/sampsyo/beets).
 
 ## Red Flags
 
-`coverage run --source=beets testall.py` (We're at about 60% coverage right now
--- not too good! There are some pretty obvious things to cover, too.)
+`nosetests --with-coverage`: Coverage is pretty low still -- see the current status on [Coveralls](https://coveralls.io/r/sampsyo/beets).
 
-`python -3 testall.py` (Raises a few warnings, and a _lot_ of warnings for
+`python -3 testall.py`: Raises a few warnings, and a _lot_ of warnings for
 Mutagen. Right now, the warnings are: buffer has been replaced with memoryview
-in py3k, and we use some integer division. Python 2.6 supports `b''` literals,
-but Python 2.5 doesn't.
+in py3k, and we use some integer division.
 
 Use [unicode-nazi](http://pypi.python.org/pypi/unicode-nazi). This tool finds lots of places
 where we're sloppy about Unicode strings. Try running `python -m unicodenazi beet version`
