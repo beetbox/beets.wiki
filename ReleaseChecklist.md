@@ -14,7 +14,7 @@ This is a to-do list for every new release. Many steps can be automated with the
 
   * Tag the revision (`git tag v1.X.Y`) and push to GitHub (`git push --tags`).
   * Submit to PyPI:
-      * Create the tarball: `python setup.py sdist`
+      * Create the tarball: `python setup.py sdist` or `release.py build`
       * Upload to PyPI using [Twine](https://github.com/dstufft/twine): `twine upload dist/beets-1.X.Y.tar.gz` (eventually, also upload a [Wheel](http://wheel.readthedocs.org/))
       * Ensure we can install from PyPI: e.g., `~/venv/bin/pip install beets`.
   * Tag and release dependent subprojects: [pyacoustid][], [audioread][], (bluelet, confit, mediafile, ...)
