@@ -1,4 +1,4 @@
-This is a to-do list for every new release.
+This is a to-do list for every new release. Many steps can be automated with the `extras/release.py` script.
 
 # Verification
 
@@ -18,8 +18,8 @@ This is a to-do list for every new release.
       * Upload to PyPI using [Twine](https://github.com/dstufft/twine): `twine upload dist/beets-1.X.Y.tar.gz` (eventually, also upload a [Wheel](http://wheel.readthedocs.org/))
       * Ensure we can install from PyPI: e.g., `~/venv/bin/pip install beets`.
   * Tag and release dependent subprojects: [pyacoustid][], [audioread][], (bluelet, confit, mediafile, ...)
-  * Paste the changelog into a [GitHub release][].
-  * Version number bump for the next version:
+  * Paste the changelog into a [GitHub release][]. Use `release.py changelog` to generate.
+  * Version number bump for the next version. Use `release.py bump` or modify:
      * `setup.py`
      * `__version__` in root module
      * `docs/conf.py`
