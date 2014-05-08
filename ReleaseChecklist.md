@@ -1,26 +1,32 @@
 This is a to-do list for every new release. Many steps can be automated with the `extras/release.py` script.
 
-# Verification
+## Finalize
 
-  * Run all the tests (`tox` or `detox`).
-  * Check that `setup.py` is up to date (dependencies, version number, packages, etc).
-  * Check that the changelog is up to date and includes a human-readable summary
-    paragraph.
-  * Add release date to the changelog.
+1. Run all the tests: `tox` or `detox`
+2. Check manually that `setup.py` looks up to date (dependencies, version number, packages, etc).
+3. Add a human-readable summary paragraph to the top of the changelog. Clean up any changelog typos.
+4. Datestamp the changelog: `release.py datestamp`
+5. Commit the finalized changelog: `git commit -a`
 
-# Release
+## Release
 
-  * Tag the revision (`git tag v1.X.Y`) and push to GitHub (`git push --tags`).
-  * Submit to PyPI:
-      * Create the tarball: `python setup.py sdist` or `release.py build`
-      * Upload to PyPI using [Twine](https://github.com/dstufft/twine): `twine upload dist/beets-1.X.Y.tar.gz` or `release.py upload`. (Eventually, also upload a [Wheel](http://wheel.readthedocs.org/).)
-  * Tag and release dependent subprojects: [pyacoustid][], [audioread][], (bluelet, confit, mediafile, ...)
-  * Paste the changelog into a [GitHub release][]. Use `release.py changelog` to generate.
-  * Version number bump for the next version. Use `release.py bump` or modify:
-     * `setup.py`
-     * `__version__` in root module
-     * `docs/conf.py`
-     * `docs/changelog.rst`
+Run the `release.py prep` command. This will:
+
+* Tag the revision: `git tag v1.X.Y`
+* Build the source distribution: `python setup.py sdist`
+* Generate the changelog as a Markdown doc for upload as a [GitHub release][] in a file called `changelog.md`.
+* Bump the version number in `setup.py`, `__version__` in `__init__.py`, `docs/conf.py`, and `docs/changelog.rst`.
+
+Look around to make sure everything looks good. Then:
+
+* Commit the new bumped version: `git commit -a`
+* Push to GitHub: `git push --tags`
+* Upload the release: `release.py upload`
+
+Next:
+
+* Create a GitHub Release with the changelog generated. (This should be automated but is not yet.)
+* Tag and release dependent subprojects: [pyacoustid][], [audioread][] (eventually: confit, mediafile, ...)
 
 [pyacoustid]: https://github.com/sampsyo/pyacoustid
 [audioread]: https://github.com/sampsyo/audioread
