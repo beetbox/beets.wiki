@@ -10,23 +10,23 @@ This is a to-do list for every new release. Many steps can be automated with the
 
 ## Release
 
-Run the `release.py prep` command. This will:
+1. Run `release.py prep`. This will:
 
-* Tag the revision: `git tag v1.X.Y`
-* Build the source distribution: `python setup.py sdist`
-* Generate the changelog as a Markdown doc for upload as a [GitHub release][] in a file called `changelog.md`.
-* Bump the version number in `setup.py`, `__version__` in `__init__.py`, `docs/conf.py`, and `docs/changelog.rst`.
+    * Tag the revision: `git tag v1.X.Y`
+    * Build the source distribution: `python setup.py sdist`
+    * Generate the changelog as a Markdown doc for upload as a [GitHub release][] in a file called `changelog.md`.
+    * Bump the version number in `setup.py`, `__version__` in `__init__.py`, `docs/conf.py`, and `docs/changelog.rst`.
 
-Look around to make sure everything looks good. Then:
+2. Look around to make sure everything looks good. Then, commit the new bumped
+   version: `git commit -a`
+3. Run `release.py publish`. This will:
 
-* Commit the new bumped version: `git commit -a`
-* Push to GitHub: `git push --tags`
-* Upload the release: `release.py upload`
+    * Push to GitHub: `git push --tags`
+    * Upload the release: `release.py upload`
 
-Next:
+4. Create a [GitHub release][] with the changelog generated. (This should be automated but is not yet.)
 
-* Create a GitHub Release with the changelog generated. (This should be automated but is not yet.)
-* Tag and release dependent subprojects: [pyacoustid][], [audioread][] (eventually: confit, mediafile, ...)
+This is also a good time to tag and release the other libraries in the beets ecosystem if they've seen any updates. Specifically, this includes [pyacoustid][] and [audioread][] and will eventually encompass Confit and MediaFile.
 
 [pyacoustid]: https://github.com/sampsyo/pyacoustid
 [audioread]: https://github.com/sampsyo/audioread
@@ -34,13 +34,14 @@ Next:
 
 # Announcement
 
-  * Change "default version" on [Read the Docs](http://readthedocs.org/dashboard/beets/versions/).
-  * Announce on Twitter ([@b33ts](http://twitter.com/b33ts)).
-  * Announce on forums.
-  * Email mailing list.
-  * Update [Freshmeat listing](http://freshmeat.net/projects/beets/).
+1. Change "default version" on [Read the Docs](http://readthedocs.org/dashboard/beets/versions/).
+2. Announce on Twitter ([@b33ts](http://twitter.com/b33ts)).
+3. Announce on forums.
+4. Email mailing list.
+5. Update [Freshmeat listing](http://freshmeat.net/projects/beets/).
 
 The distro packages have their own maintainers. Non-exhaustive list:
+
 * [Arch Linux](https://www.archlinux.org/packages/community/any/beets/)
 * [Debian](http://packages.qa.debian.org/b/beets.html)
 * [Ubuntu](https://launchpad.net/ubuntu/+source/beets)
