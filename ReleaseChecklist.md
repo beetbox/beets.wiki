@@ -11,19 +11,15 @@ This is a to-do list for every new release. Many steps can be automated with the
 ## Release
 
 1. Run `release.py prep`. This will:
-
     * Tag the revision: `git tag v1.X.Y`
     * Build the source distribution: `python setup.py sdist`
     * Generate the changelog as a Markdown doc for upload as a [GitHub release][] in a file called `changelog.md`.
     * Bump the version number in `setup.py`, `__version__` in `__init__.py`, `docs/conf.py`, and `docs/changelog.rst`.
-
 2. Look around to make sure everything looks good. Then, commit the new bumped
    version: `git commit -a`
 3. Run `release.py publish`. This will:
-
     * Push to GitHub: `git push --tags`
     * Upload the release: `release.py upload`
-
 4. Create a [GitHub release][] with the changelog generated. (This should be automated but is not yet.)
 
 This is also a good time to tag and release the other libraries in the beets ecosystem if they've seen any updates. Specifically, this includes [pyacoustid][] and [audioread][] and will eventually encompass Confit and MediaFile.
