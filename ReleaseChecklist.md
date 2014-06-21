@@ -34,7 +34,6 @@ This is also a good time to tag and release the other libraries in the beets eco
 2. Announce on Twitter ([@b33ts](http://twitter.com/b33ts)).
 3. Announce on forums.
 4. Email mailing list.
-5. Update [Freshmeat listing](http://freshmeat.net/projects/beets/).
 
 The distro packages have their own maintainers. Non-exhaustive list:
 
