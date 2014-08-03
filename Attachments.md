@@ -153,3 +153,84 @@ Please specify an attachment number to edit (or q to quit): q
 
 C:\Users\Joe> 
 ```
+## Path Configuration
+
+Similar to tracks, each attachment has a default path. This path is
+configurable through templates depending on the attachment type.
+
+The following configuration example introduces the main features for
+configuring the paths. They are explained in detail below.
+
+```yaml
+attachments:
+  paths:
+    # Default if nothing else matches
+    - "${entity_prefix}${basename}"
+
+    # Different templates depending on entity type
+    - type: riplog
+      # Path is relative to ${album_dir}.
+      path: rip.log
+    - type: riplog
+      ref_type: track
+      path: "${track_base}.log"
+
+    # Use flexible attributes
+    - type: coverart
+      path: "cover-${covertype}.${ext}"
+    - type: coverart
+      covertype: front
+      path: "cover.${ext}"
+
+    # For albums: 'albumpath/Album Artist - Album Name.jpg'
+    # For tracks: 'track/path/without/ext.jpg'
+    - type: froncover
+      ext:  .jpg
+
+    # Path relative to the `directory` configuration
+    - type: cuesheet
+      path: "${libdir}/cuesheets/${ref}.cue"
+      
+```
+
+#### Template selection
+
+The `attachments.paths` configuration is a list of path specifications.
+Each path specification includes a path template in the `path` or `ext`
+values. The remaining key-value pairs give a query to match against the
+attachment. We use the path template of the last query to match.  Note
+that the query requires an exact match, that is `type: cover` does not
+match an attachment with type `coverart`.
+
+If a path specification is just a string it is assumed to match all
+attachments and the string is treated as the template.
+
+
+#### Template variables
+
+All attributes and flexible attributes of an attachment and its entity
+are available as template variables. If there is an attribute of the
+same name on both the attachment and its entity, the former takes
+precedence.
+
+In addition we have the following useful variables.
+
+* **`$entity_prefix`**. For album attachments this is the album directory
+  (`$entity_dir`). For tracks this is `"${track_base} - "`.
+  depending on the reference type.
+* **`$entity_dir`**. The album directory or the directory containing the
+  singleton track. The directory includes a trailing slash.
+* **`$ext_prefix`**. For album attachments this is
+  `"${entity_dir}/${albumartist} - ${album}"`. For track attachments it
+  is `$track_base`.
+* **`$track_base`**. The track path without its extension.
+* **`$libdir`**. The value of the `directory` configuration value.
+
+
+#### Path expansion
+
+If the template of the `path` key evaluates to a relative path it is
+prepended with `entity_prefix` template variable. If the path template
+is taken from the `ext` key it is instead preprended to the
+`ext_prefix` variable. Note that paths that are inside the *beets*
+directory are stored as relative to the beets directory.
