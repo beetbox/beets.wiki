@@ -27,3 +27,5 @@ in py3k, and we use some integer division.
 Use [unicode-nazi](http://pypi.python.org/pypi/unicode-nazi). This tool finds lots of places
 where we're sloppy about Unicode strings. Try running `python -m unicodenazi beet version`
 or putting `import unicodenazi` at the top of `testall.py`.
+
+The [pytest-random](https://github.com/klrmn/pytest-random) plugin makes it easy to randomize the order of tests. `py.test test --random` will occasionally turn up failing tests that reveal ordering dependencies—which are bad news!
