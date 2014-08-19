@@ -135,4 +135,4 @@ Personally, I work on beets with [vim](http://www.vim.org/). Here are some
 
 Consider installing [this alternative Python indentation
 plugin](http://www.vim.org/scripts/script.php?script_id=974). I also like
-[pyflakes.vim](http://www.vim.org/scripts/script.php?script_id=2441).
+[Syntastic](https://github.com/scrooloose/syntastic) with its [flake8 checker](https://github.com/scrooloose/syntastic/wiki/Python%3A---flake8).
