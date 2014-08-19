@@ -134,5 +134,5 @@ Personally, I work on beets with [vim](http://www.vim.org/). Here are some
     autocmd FileType python setlocal shiftwidth=4 tabstop=4 softtabstop=4 expandtab shiftround autoindent
 
 Consider installing [this alternative Python indentation
-plugin](http://www.vim.org/scripts/script.php?script_id=974). I also like
+plugin](https://github.com/mitsuhiko/vim-python-combined). I also like
 [Syntastic](https://github.com/scrooloose/syntastic) with its [flake8 checker](https://github.com/scrooloose/syntastic/wiki/Python%3A---flake8).
