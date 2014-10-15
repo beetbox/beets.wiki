@@ -52,7 +52,7 @@ software.
 
 # Mac OS X
 
-Mac OS X has no unified way of installing extra's into it's Unix base system. A few solutions have been created to remediate the situation.
+Mac OS X has no unified way of installing extras into it's Unix base system. A few solutions have been created to remediate the situation.
 
 ## MacPorts
 
