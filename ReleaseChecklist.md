@@ -19,7 +19,7 @@ This is a to-do list for every new release. Many steps can be automated with the
    version: `git commit -a`
 3. Run `release.py publish`. This will:
     * Push to GitHub: `git push --tags`
-    * Upload the release: `release.py upload`
+    * Upload the release: `release.py publish`
 4. Create a [GitHub release][] with the changelog generated. (This should be automated but is not yet.)
 
 This is also a good time to tag and release the other libraries in the beets ecosystem if they've seen any updates. Specifically, this includes [pyacoustid][] and [audioread][] and will eventually encompass Confit and MediaFile.
