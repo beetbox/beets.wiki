@@ -49,15 +49,15 @@ A slight modification to the existing import function would be necessary, and wo
 
 `beet attach [-cpel] ATTACHMENT QUERY `
 
-If ATTACHEMENT is a file attach it to all the albums matching the supplied query. If ATTACHMENT is a directory attach each file contained in the directory or its subdirectories to the albums matching the query.
+If ATTACHMENT is a file attach it to all the albums matching the supplied query. If ATTACHMENT is a directory attach each file contained in the directory or its subdirectories to the albums matching the query.
 
-If the `-l, --local` option is given it resolves ATTACHEMENT relative to the albums’ base directory. This means that for any album matching the query the file `$albumpath/ATTACHMENT` is attached to the album. Here `$albumpath` is the path to the directory containing all the album tracks. It is currently also used by the coverart path.
+If the `-l, --local` option is given it resolves ATTACHMENT relative to the albums’ base directory. This means that for any album matching the query the file `$albumpath/ATTACHMENT` is attached to the album. Here `$albumpath` is the path to the directory containing all the album tracks. It is currently also used by the coverart path.
 
 All non-image files will be attached normally. In the case of an image file (jpg/png), beets will assume that they are some kind of artwork (front cover or otherwise), and then prompt the user to enter what kind of artwork they're supplying. We should support all the [different image types](http://en.wikipedia.org/wiki/ID3#ID3v2_Embedded_Image_Extension) that are defined by ID3v2. All artwork other than the front cover should be stored in an 'artwork' subdirectory in the album folder. The exception to this is artist images. ID3v2 has an 'artist image' specification, and if the user, when prompted, selects the 'artist' option, the file will be placed in the artist directory, above the album directory as 'artist.jpg'. 
 
 For cases other than artwork, we can account for a few of them. Common files would be `.log` files and `.cue` files. Beets can be on the lookout for these and rename as necessary (or as specified by user in `config.yaml`).
 
-* `-c`, Copies the given attachment instead of moving it from its source location.
+* `-m`, Moves the given attachment instead of copying it from its source location.
 * `-p`, Pretend to attach everything, but don't actually modify anything.
 * `-e`, If the user at any point is picking what kind of artwork is being attached, and they select the front cover, if this option is enabled, that front artwork will automatically be embedded into the media files of that album.
 
@@ -84,7 +84,7 @@ Attach the file `IMAGE` to each album matching `QUERY` and move it to the correc
 * `-e, --embed` Write added cover art to tags.
 
 ```
-$ beet coverart -e -i -a /artwork/directory humbug
+joe@computer:~$ beet coverart -e -i -a /artwork/directory humbug
 Attaching /artwork/directory/front.jpg. Please pick the appropriate artwork type:
     front, back, leaflet, media, artist, during_recording, during_performance, artist_logo, other
     Pick one: front
@@ -95,7 +95,7 @@ Attaching /artwork/directory/back.jpg. Please pick the appropriate artwork type:
     Embedding artwork into tags... success. 10 files embedded.
 ```
 
-The location to store covert may be customized by the configuration
+The location to store cover art may be customized by the configuration:
 ```yaml
 coverart:
   store:
@@ -118,7 +118,7 @@ Some modification to the `beet list` function would also be necessary. Here is a
 The extra `--attachments` flag would let the list command know that we're looking for associated files to albums, rather than singletons/albums themselves. This would print a list of all albums meeting the query.
 
 ```
-C:\Users\Joe> beet list --attachments "arctic monkeys"
+joe@computer:~$ beet list --attachments "arctic monkeys"
 Found 2 entries which match supplied query.
 1) Arctic Monkeys - Favourite Worst Nightmare
 2) Arctic Monkeys - Humbug
@@ -128,30 +128,30 @@ The user then specifies which number entry they'd like to view the data on. They
 ```
 Please specify which entry you'd like to see attachment data on: 2
 Found 5 attachments.
-1) folder.jpg (Front cover art, stored as "D:\music\Arctic Monkeys\Humbug\folder.jpg")
-2) back.jpg (Back cover art, stored as "D:\music\Arctic Monkeys\Humbug\artwork\back.jpg")
-3) artist_logo.jpg (Artist logo, stored as "D:\music\Arctic Monkeys\Humbug\artwork\logo.jpg")
-4) artist.jpg (Artist/band image, stored as "D:\music\Arctic Monkeys\artist.jpg")
-5) Humbug.log (Ripping log, stored as "D:\music\Arctic Monkeys\Humbug\Humbug.log")
-Would you like to edit any attachment data? (y\N): y
+1) folder.jpg (Front cover art, stored as "~/music/Arctic Monkeys/Humbug/folder.jpg")
+2) back.jpg (Back cover art, stored as "~/music/Arctic Monkeys/Humbug/artwork/back.jpg")
+3) artist_logo.jpg (Artist logo, stored as "~/music/Arctic Monkeys/Humbug/artwork/logo.jpg")
+4) artist.jpg (Artist/band image, stored as "~/music/Arctic Monkeys/artist.jpg")
+5) Humbug.log (Ripping log, stored as "~/music/Arctic Monkeys/Humbug/Humbug.log")
+Would you like to edit any attachment data? (y/N): y
 Please specify an attachment number to edit (or q to quit): 1
 
-Selected front cover art (folder.jpg, D:\music\Arctic Monkeys\Humbug\folder.jpg"). What would you like to do?
+Selected front cover art (folder.jpg, ~/music/Arctic Monkeys/Humbug/folder.jpg"). What would you like to do?
 	rename, move, convert, type, un-attach, delete
 	Pick one: rename
 	Pick a new name for "folder.jpg": artwork.jpg
-	Renamed "folder.jpg" to "artwork.jpg" (D:\music\Arctic Monkeys\Humbug\artwork.jpg").
-Would you like to return to the attachments list? (Y\n): Y
+	Renamed "folder.jpg" to "artwork.jpg" (~/music/Arctic Monkeys/Humbug/artwork.jpg").
+Would you like to return to the attachments list? (Y/n): Y
 
 Found 5 attachments.
-1) artwork.jpg (Front cover art, stored as "D:\music\Arctic Monkeys\Humbug\artwork.jpg")
-2) back.jpg (Back cover art, stored as "D:\music\Arctic Monkeys\Humbug\artwork\back.jpg")
-3) artist_logo.jpg (Artist logo, stored as "D:\music\Arctic Monkeys\Humbug\artwork\logo.jpg")
-4) artist.jpg (Artist/band image, stored as "D:\music\Arctic Monkeys\artist.jpg")
-5) Humbug.log (Ripping log, stored as "D:\music\Arctic Monkeys\Humbug\Humbug.log")
+1) artwork.jpg (Front cover art, stored as "~/music/Arctic Monkeys/Humbug/artwork.jpg")
+2) back.jpg (Back cover art, stored as "~/music/Arctic Monkeys/Humbug/artwork/back.jpg")
+3) artist_logo.jpg (Artist logo, stored as "~/music/Arctic Monkeys/Humbug/artwork/logo.jpg")
+4) artist.jpg (Artist/band image, stored as "~/music/Arctic Monkeys/artist.jpg")
+5) Humbug.log (Ripping log, stored as "~/music/Arctic Monkeys/Humbug/Humbug.log")
 Please specify an attachment number to edit (or q to quit): q
 
-C:\Users\Joe> 
+joe@computer:~$
 ```
 ## Path Configuration
 
