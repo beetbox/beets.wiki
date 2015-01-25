@@ -32,7 +32,7 @@ source directory to run beets from there.
 
 Consider joining the [mailing list for
 beets](http://groups.google.com/group/beets-users). It's fairly low-traffic and
-is used by both users and developers on the project. Or hang out in the #beets
+is used by both users and developers on the project. Also come hang out in the #beets
 IRC channel on Freenode.
 
 
@@ -64,12 +64,14 @@ are a few ideas:
 If you're interested in helping with the project, the best thing to do is to find something you want beets to do but it doesn't currently do and implement it. Here are some places to get started:
 
 * We maintain a set of [feature requests marked as "bite-sized"][bitesize]. These are issues that would serve as a good introduction to the codebase. Claim one and start exploring!
-* We need help getting the style of the codebase [consistent with our style checking tool](https://github.com/sampsyo/beets/issues/669). Help clean up our messy code.
 * Our [test coverage](https://coveralls.io/r/sampsyo/beets) is somewhat low. You can help out by finding low-coverage modules on Coveralls and adding new tests.
+* There are several ways to improve the tests in general (see [[Testing]]) and some places to think about performance optimization (see [[Optimization]]).
 * Do you use Windows or have access to a box where you can? Our [test suite currently fails on Windows][wintests]. You can help by running the test suite, finding a failing test, and fixing the test or the code. If you can think of Windows-specific behavior to test, add that too!
+* The [API documentation][apidocs] are currently quite spare. You can help by adding to the docstrings in the code and to the documentation pages themselves.
 
 [bitesize]: https://github.com/sampsyo/beets/issues?labels=bitesize
 [wintests]: https://github.com/sampsyo/beets/issues/670
+
 
 ## The Code
 
@@ -79,10 +81,9 @@ The documentation has an [API documentation section][apidocs] that serves as an 
 
 ### Coding Conventions
 
-There are a few coding conventions I use in beets that you should probably know
-about if you want to work on beets:
+There are a few coding conventions we use in beets:
 
-* I'm currently trying to target Python 2.6 as a minimum version -- so don't
+* Target Python 2.6 as a minimum version—so don't
   try to use `DefaultDict`, for example.
 * Whenever you access the library database, do so through the provided Library
   methods or via a Transaction object. Never call `lib.conn.*` directly.
@@ -91,17 +92,21 @@ about if you want to work on beets:
 * Consider using the [future imports][] `print_function`, `division`,
   `absolute_import`, or even `unicode_literals`. These help keep your code
   modern and will help in the eventual move to Python 3.
-* Never `print` informational messages; use the [logging][] module instead.
-  Always log Unicode strings (e.g., `log.debug(u"hello world")`). Prefer
-  [str.format][] over the [% operator][modformat]. Remember to use
-  `beets.util.displayable_path` to format paths for logging. (Note that
-  there are still plenty of logging statements that need to be converted to
-  Unicode. The command `ack "log\.\w*\\([^u]"` reveals them.)
+* Never `print` informational messages; use the [logging][] module instead. In
+  particular, we have our own logging shim, so you'll see `from beets import
+  logging` in most files.
+    * Always log Unicode strings (e.g., `log.debug(u"hello world")`).
+    * The loggers use [str.format][]-style logging instead of ``%``-style, so
+      you can type `log.debug(u"{1}", obj)` to do your formatting.
 
 [future imports]: http://docs.python.org/library/__future__.html
 [logging]: http://docs.python.org/library/logging.html
 [str.format]: http://docs.python.org/library/stdtypes.html#str.format
 [modformat]: http://docs.python.org/library/stdtypes.html#string-formatting-operations
+
+We follow [PEP 8](http://www.python.org/dev/peps/pep-0008/) for style. The buildbot and `tox` will complain if you use tabs for indentation, for example.
+
+### Handling Paths
 
 A great deal of convention deals with the handling of **paths**. Paths are
 stored internally -- in the database, for instance -- as byte strings (not
@@ -124,8 +129,7 @@ follow:
   out a string to the terminal or log it with the `logging` module, feed it
   through this function.
 
-For style, I do my best to adhere to [PEP
-8](http://www.python.org/dev/peps/pep-0008/) (but let me know if I get lazy).
+### Editor Settings
 
 Personally, I work on beets with [vim](http://www.vim.org/). Here are some
 `.vimrc` lines that might help with PEP 8-compliant Python coding:
