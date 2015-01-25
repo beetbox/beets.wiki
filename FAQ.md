@@ -1,1 +1,0 @@
-The FAQ has moved over to [the documentation](http://beets.readthedocs.org/en/latest/faq.html).
