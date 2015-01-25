@@ -73,6 +73,22 @@ If you're interested in helping with the project, the best thing to do is to fin
 [wintests]: https://github.com/sampsyo/beets/issues/670
 
 
+## How to Submit Your Work
+
+Do you have a great bug fix, new feature, or documentation expansion you'd like to contribute? Follow these steps to create a GitHub pull request and your code will ship in no time.
+
+1. Fork the beets repository and clone it (see above) to create a workspace.
+2. Make your changes.
+3. Add tests. If you've fixed a bug, write a test to ensure that you've actually fixed it. If there's a new feature or plugin, please contribute tests that show that your code does what it says.
+4. Add documentation. If you've added a new command flag, for example, find the appropriate page under `docs/` where it needs to be listed.
+5. Add a changelog entry to `docs/changelog.rst` near the top of the document.
+6. Run the tests and style checker. The easiest way to run the full battery of tests is to use [tox](https://tox.readthedocs.org/en/latest/). This will run the same set of tests that we run on Travis.
+7. Push to your fork and open a pull request! We'll be in touch soon.
+8. If you add commits to a pull request, please *add a comment* after you push them. (GitHub doesn't notify us when commits are added, so we need your comment so we get an email alert.)
+
+Remember, code contributions have four parts: the code, the tests, the documentation, and the changelog entry. Thank you for contributing!
+
+
 ## The Code
 
 The documentation has an [API documentation section][apidocs] that serves as an introduction to beets' design. There's also an [[Architecture]] page on this wiki.
