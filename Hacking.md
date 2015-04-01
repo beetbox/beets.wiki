@@ -99,8 +99,6 @@ The documentation has an [API documentation section][apidocs] that serves as an 
 
 There are a few coding conventions we use in beets:
 
-* Target Python 2.6 as a minimum version—so don't
-  try to use `DefaultDict`, for example.
 * Whenever you access the library database, do so through the provided Library
   methods or via a Transaction object. Never call `lib.conn.*` directly.
   Transaction objects help control concurrent access to the database and assist
@@ -113,7 +111,7 @@ There are a few coding conventions we use in beets:
   logging` in most files.
     * Always log Unicode strings (e.g., `log.debug(u"hello world")`).
     * The loggers use [str.format][]-style logging instead of ``%``-style, so
-      you can type `log.debug(u"{1}", obj)` to do your formatting.
+      you can type `log.debug(u"{0}", obj)` to do your formatting.
 
 [future imports]: http://docs.python.org/library/__future__.html
 [logging]: http://docs.python.org/library/logging.html
