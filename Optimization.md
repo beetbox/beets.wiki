@@ -18,8 +18,6 @@ optimize it if it isn't an issue).
     * how do other media managers deal with this?
   * Item could keep a MediaFile around rather than creating it for every read()
     and write()
-  * C implementation of edit distance:
-    [py-editdist](http://www.mindrot.org/projects/py-editdist/)
   * C implementation of bipartite matching (?)
   * memoization of plurality calculation
   * import optimizations:
