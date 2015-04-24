@@ -18,7 +18,7 @@ This is a to-do list for every new release. Many steps can be automated with the
 2. Look around to make sure everything looks good. Then, commit the new bumped
    version: `git commit -a`
 3. Run `release.py publish`. This will:
-    * Push to GitHub: `git push --tags`
+    * Push to GitHub: `git push ; git push --tags`
     * Upload the release: `release.py publish`
 4. Create a [GitHub release][] with the changelog generated. (This should be automated but is not yet.)
 
