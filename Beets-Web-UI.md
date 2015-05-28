@@ -24,7 +24,8 @@ Beets Web UI is the visual representation of your music library in a web interfa
 * Ability to drill down into the metadata of a track - http://auraspec.readthedocs.org/en/latest/api.html#tracks ?
 
 ## Minimum Viable Product (MVP)
-The idea is to get something out quickly; is fit for and serves a purpose and is of value - however small that purpose may be. The above user needs will allow us to prioritise what is needed for the MVP. Once we've refined that, we can start delivering more features that add value to the Web UI.
+_The idea is to get something out quickly; is fit for and serves a purpose and is of value - however small that purpose may be. The above user needs will allow us to prioritise what is needed for the MVP. Once we've refined that, we can start delivering more features that add value to the Web UI._
+**Once we know what the MVP is, it'll be defined here.**
 
 ## Suggested development approach
 Lean UX approach (http://www.jeffgothelf.com/blog/lean-ux-book/)
