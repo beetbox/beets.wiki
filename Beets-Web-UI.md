@@ -24,7 +24,7 @@ Beets Web UI is the visual representation of your music library in a web interfa
 * Ability to drill down into the metadata of a track - http://auraspec.readthedocs.org/en/latest/api.html#tracks ?
 
 ## Suggested development approach
-Lean UX approach
+Lean UX approach (http://www.jeffgothelf.com/blog/lean-ux-book/)
 * **Discovery** - User research and requirements gathering
 * **Alpha** - Wireframes to evaluate hypotheses through user testing which is then refined through iteration, and compiled into a "click-able" prototype, which again is tested and iterated.
 * **Beta** - Working UI that gets refined through wider use
