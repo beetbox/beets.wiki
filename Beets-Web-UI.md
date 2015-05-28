@@ -25,7 +25,8 @@ Beets Web UI is the visual representation of your music library in a web interfa
 
 ## Suggested development approach
 Lean UX approach
-1. Discovery - User research and requirements gathering
-2. Alpha - Wireframes to evaluate hypotheses through user testing which is then refined through iteration, and compiled into a "click-able" prototype, which again is tested and iterated.
-3. Beta - Working UI that gets refined through wider use
-4. Major release.
+* Discovery - User research and requirements gathering
+* Alpha - Wireframes to evaluate hypotheses through user testing which is then refined through iteration, and compiled into a "click-able" prototype, which again is tested and iterated.
+* Beta - Working UI that gets refined through wider use
+* Major release.
+
