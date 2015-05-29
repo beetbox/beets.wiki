@@ -14,6 +14,7 @@ Beets Web UI is the visual representation of your music library in a web interfa
   * Tracks and track metadata - http://auraspec.readthedocs.org/en/latest/api.html#tracks
 * Be able to filter albums by artist
 * To further sort album list in chronological and alphabetical order (other sorts may apply)
+* Optional fields on screen eg. on an album listing for an artist, choose whether to display release year or original year, and be able to sort by those fields.
 * Album art should be available to accompany album information
 * Possible fan art to accompany artist information
 * Reports - Needs more detail
