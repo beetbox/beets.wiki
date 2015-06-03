@@ -49,4 +49,4 @@ Since beets has a quite powerful query tool, This list contains some useful and 
 * See a list of all albums which have files which are 128 bit rate `beet list bitrate:128000`
  * Replace 12800 with whatever bitrate you are looking for
 * See a list of all albums with the tracks listed in order of bit rate `beet ls -f '$bitrate $artist - $title' | sort -n`
-* See a list of all albums with the tracks listen in order of sample rate `beet ls -f '$samplerate $artist - $title' | sort -n`
+* See a list of all albums with the tracks listed in order of sample rate `beet ls -f '$samplerate $artist - $title' | sort -n`
