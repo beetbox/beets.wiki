@@ -16,6 +16,24 @@ You can also see the latest test results [on Travis](https://travis-ci.org/samps
 
 The tests have a few more dependencies than beets itself. (The additional dependencies consist of testing utilities and dependencies of non-default plugins exercised by the test suite.) The dependencies are listed as [`tests_require` in setup.py](https://github.com/sampsyo/beets/blob/master/setup.py#L87).
 
+### Writing Tests
+
+Writing tests is done by adding or modifying files in folder [test](https://github.com/sampsyo/beets/tree/master/test). Take a look at https://github.com/sampsyo/beets/blob/master/test/test_template.py#L224 to get a basic view on how tests are written.
+
+#### Basics
+* Your file should contain a class derived from unittest.TestCase
+* Each method in this class which name starts with the letters _test_ will be executed to test functionality
+* Errors are raised with these methods:
+  * `self.assertEqual`
+  * `self.assertTrue`
+  * `self.assertFalse`
+  * `self.assertRaises`
+* For detaild information see [Python unittest](https://docs.python.org/2/library/unittest.html)
+
+#### Running single tests
+While you are writing you may want to test your new test. Assuming the test file you are working on is _test_template.py_, you can run this test by typing `python -m unittest test.test_template` in a shell in the root directory of your beets repository
+
+
 ## Red Flags
 
 `nosetests --with-coverage`: Coverage is pretty low still -- see the current status on [Codecov](https://codecov.io/github/sampsyo/beets).
