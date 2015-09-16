@@ -18,7 +18,7 @@ The tests have a few more dependencies than beets itself. (The additional depend
 
 ## Red Flags
 
-`nosetests --with-coverage`: Coverage is pretty low still -- see the current status on [Coveralls](https://coveralls.io/r/sampsyo/beets).
+`nosetests --with-coverage`: Coverage is pretty low still -- see the current status on [Codecov](https://codecov.io/github/sampsyo/beets).
 
 `python -3 testall.py`: Raises a few warnings, and a _lot_ of warnings for
 Mutagen. Right now, the warnings are: buffer has been replaced with memoryview
