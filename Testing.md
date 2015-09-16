@@ -31,7 +31,7 @@ Writing tests is done by adding or modifying files in folder [test](https://gith
 * For detaild information see [Python unittest](https://docs.python.org/2/library/unittest.html)
 
 #### Running single tests
-While you are writing you may want to test your new test. Assuming the test file you are working on is _test_template.py_, you can run this test by typing `python -m unittest test.test_template` in a shell in the root directory of your beets repository
+While you are writing you may want to test your new test. Assuming the test file you are working on is _test_template.py_, you can run this test by typing `nosetests test.test_template` in a shell in the root directory of your beets repository
 
 
 ## Red Flags
