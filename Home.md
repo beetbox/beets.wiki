@@ -16,11 +16,10 @@ These pages are more of interest to developers:
 * [[ReleaseChecklist]]: How to make a new release of beets.
 * [[Architecture]]: Evolving notes about the project's software architecture.
 * [[Python3]]: Notes on porting beets to Python 3.x.
+* [[Issues]]: How we manage bug reports and feature requests.
 
 Finally, these pages are mainly compendia of notes that may be helpful someday.
 
 * [[MacOSX]]: Some Mac-centric quirks.
 * [[Packaging]]: Notes on packaging for different operating systems.
 * [[PriorArt]]: Notes on other projects that we can learn from
-* [[Wishlist]]: Ideas for future versions of beets.
-* [[Scratchpad]]: Miscellaneous notes.
