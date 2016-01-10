@@ -21,8 +21,8 @@ Beets Web UI is the visual representation of your music library in a web interfa
 * Charts and statistics - Needs more detail (Potential to use http://d3js.org/)
 
 ## What are the origins of Beets Web UI and where can I read more about it?
-* https://github.com/sampsyo/beets/issues/738 (subtask of the larger https://github.com/sampsyo/beets/issues/718)
-* https://github.com/sampsyo/beets/issues/1355
+* https://github.com/beetbox/beets/issues/738 (subtask of the larger https://github.com/beetbox/beets/issues/718)
+* https://github.com/beetbox/beets/issues/1355
 * https://groups.google.com/forum/#!msg/beets-users/YXz-LAfQrRs/9yhroO5WLc4J
 
 ## Technical requirements
