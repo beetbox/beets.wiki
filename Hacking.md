@@ -15,7 +15,7 @@ remove it first by typing `pip uninstall beets`. The pip command above will put
 the beets source in a `src/beets` directory and install the `beet` CLI script to
 a standard location on your system. You may want to use the `--src` option to specify
 the parent directory where the source will be checked out and the `--user` option
-s.t. the package will be installed to your home directory (c.f. the output of
+such that the package will be installed to your home directory (compare with the output of
 `pip install --help`). 
 
 Alternatively, you can get the source via either
