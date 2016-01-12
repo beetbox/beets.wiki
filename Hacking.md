@@ -18,10 +18,8 @@ the parent directory where the source will be checked out and the `--user` optio
 such that the package will be installed to your home directory (compare with the output of
 `pip install --help`). 
 
-Alternatively, you can get the source via either
-[Mercurial at BitBucket](http://bitbucket.org/adrian/beets)
-or
-[git at the GitHub mirror](http://github.com/beetbox/beets). The pip method above installs
+Alternatively, you can get the source via 
+[git at GitHub](http://github.com/beetbox/beets). The pip method above installs
 dependencies automatically, but if you do it manually, you can use pip to
 install the Python modules `mutagen`, `munkres`, `unidecode`, `pyYAML`, and
 `musicbrainzngs`. With that in place, you can just type `./beet` in the
