@@ -14,11 +14,11 @@ You can also see the latest test results [on Travis](https://travis-ci.org/samps
 
 ### Test Dependencies
 
-The tests have a few more dependencies than beets itself. (The additional dependencies consist of testing utilities and dependencies of non-default plugins exercised by the test suite.) The dependencies are listed as [`tests_require` in setup.py](https://github.com/sampsyo/beets/blob/master/setup.py#L99).
+The tests have a few more dependencies than beets itself. (The additional dependencies consist of testing utilities and dependencies of non-default plugins exercised by the test suite.) The dependencies are listed as [`tests_require` in setup.py](https://github.com/beetbox/beets/blob/master/setup.py#L99).
 
 ### Writing Tests
 
-Writing tests is done by adding or modifying files in folder [test](https://github.com/sampsyo/beets/tree/master/test). Take a look at https://github.com/sampsyo/beets/blob/master/test/test_template.py#L224 to get a basic view on how tests are written.
+Writing tests is done by adding or modifying files in folder [test](https://github.com/beetbox/beets/tree/master/test). Take a look at https://github.com/beetbox/beets/blob/master/test/test_template.py#L224 to get a basic view on how tests are written.
 
 #### Basics
 * Your file should contain a class derived from unittest.TestCase
@@ -36,7 +36,7 @@ While you are writing you may want to test your new test. Assuming the test file
 
 ## Red Flags
 
-`nosetests --with-coverage`: Coverage is pretty low still -- see the current status on [Codecov](https://codecov.io/github/sampsyo/beets).
+`nosetests --with-coverage`: Coverage is pretty low still -- see the current status on [Codecov](https://codecov.io/github/beetbox/beets).
 
 `python -3 testall.py`: Raises a few warnings, and a _lot_ of warnings for
 Mutagen. Right now, the warnings are: buffer has been replaced with memoryview
