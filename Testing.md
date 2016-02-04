@@ -14,7 +14,7 @@ You can also see the latest test results [on Travis](https://travis-ci.org/samps
 
 ### Test Dependencies
 
-The tests have a few more dependencies than beets itself. (The additional dependencies consist of testing utilities and dependencies of non-default plugins exercised by the test suite.) The dependencies are listed as [`tests_require` in setup.py](https://github.com/sampsyo/beets/blob/master/setup.py#L87).
+The tests have a few more dependencies than beets itself. (The additional dependencies consist of testing utilities and dependencies of non-default plugins exercised by the test suite.) The dependencies are listed as [`tests_require` in setup.py](https://github.com/sampsyo/beets/blob/master/setup.py#L99).
 
 ### Writing Tests
 
