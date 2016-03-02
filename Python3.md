@@ -7,7 +7,6 @@ To ease the transition, I'm using a few coding conventions. I'm targeting Python
 
     from __future__ import print_function
     from __future__ import division
-    from __future__ import unicode_literals
     from __future__ import absolute_imports
 
 The first two are implemented now across the codebase. The third one is almost everywhere and raises an error from time to time (it got added throughout the codebase in January 2015). I'm also using `except A as B:` instead of `except A, B:`. I'm slowly transitioning to `str.format()` instead of the `%` operator (I find this kind of formatting easier to read anyway).
