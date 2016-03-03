@@ -101,8 +101,8 @@ There are a few coding conventions we use in beets:
   methods or via a Transaction object. Never call `lib.conn.*` directly.
   Transaction objects help control concurrent access to the database and assist
   in debugging conflicting accesses.
-* Consider using the [future imports][] `print_function`, `division`,
-  `absolute_import`, or even `unicode_literals`. These help keep your code
+* Always use the [future imports][] `print_function`, `division`, and
+  `absolute_import`, but *not* `unicode_literals`. These help keep your code
   modern and will help in the eventual move to Python 3.
 * Never `print` informational messages; use the [logging][] module instead. In
   particular, we have our own logging shim, so you'll see `from beets import
