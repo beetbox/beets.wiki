@@ -16,6 +16,6 @@ One eventual hurdle: I'm currently using the `buffer` object to force SQLite to 
 Dependencies
 ------------
 
-Mutagen and Munkres will need help porting to Python 3. Mutagen is a large codebase and will need significant effort here. (Unidecode seems to already be compatible and python-musicbrainz-ngs is on its way to compatibility.) Audioread and pyacoustid also need porting.
+Munkres will need help porting to Python 3.
 
 [py3k]: http://docs.python.org/dev/
