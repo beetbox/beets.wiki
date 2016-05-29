@@ -26,7 +26,15 @@ Farther-Out Ideas
 * Experiment with a NoSQL-style database. Two good candidates include [sqlitedict][] and [sqlite3dbm][] (or, eventually, a LeveDB binding).
 * Experiment with adopting an ORM (SQLAlchemy?) to simplify the library code while maintaining our current schema.
 
+
+Smaller things
+--------------
+
+ * use some of the newer assertions available in py 2.7 [unittest][]
+
 [pipbug]: https://bitbucket.org/tarek/distribute/issue/179/namespace-packages-installed-with-single
 [flaskfix]: http://flask.pocoo.org/docs/extensions/
 [sqlitedict]: https://github.com/piskvorky/sqlitedict
 [sqlite3dbm]: https://github.com/Yelp/sqlite3dbm
+[unittest]: https://docs.python.org/2/library/unittest.html
+
