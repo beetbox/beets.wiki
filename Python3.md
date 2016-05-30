@@ -18,6 +18,7 @@ One eventual hurdle: We're currently using the `buffer` object to force SQLite t
 
  * minimum python 3 version? 
  * what to do about bytes as keyword arguments as they aren't allowed in py3 (used in `mediafile.py`)
+ * `ur'` cannot be used in py 3 even though `u'" is allowed
 
 Dependencies
 ------------
