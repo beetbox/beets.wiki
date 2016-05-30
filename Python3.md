@@ -14,7 +14,7 @@ Coding conventions
 Outstanding concerns
 --------------------
 
-One eventual hurdle: I'm currently using the `buffer` object to force SQLite to store byte strings in the database. In 3.x, you just use `bytes` objects instead of `buffer`s to accomplish this.
+One eventual hurdle: We're currently using the `buffer` object to force SQLite to store byte strings in the database. In 3.x, you just use `bytes` objects instead of `buffer`s to accomplish this.
 
 Dependencies
 ------------
