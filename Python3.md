@@ -22,3 +22,9 @@ Dependencies
 Munkres will need help porting to Python 3.
 
 [py3k]: http://docs.python.org/dev/
+
+
+Post transition
+---------------
+
+ * remove `__future__` imports
