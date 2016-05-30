@@ -16,6 +16,9 @@ Outstanding concerns
 
 One eventual hurdle: We're currently using the `buffer` object to force SQLite to store byte strings in the database. In 3.x, you just use `bytes` objects instead of `buffer`s to accomplish this.
 
+ * minimum python 3 version? 
+ * what to do about bytes as keyword arguments as they aren't allowed in py3 (used in `mediafile.py`)
+
 Dependencies
 ------------
 
