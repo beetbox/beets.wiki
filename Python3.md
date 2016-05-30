@@ -1,15 +1,19 @@
 Porting to Python 3
 ===================
+We're in the process of porting the entire beets codebase and its dependencies to [Python 3.x][py3k].
 
-I'm in the process of porting the entire beets codebase and its dependencies to [Python 3.x][py3k].
 
-To ease the transition, I'm using a few coding conventions. I'm targeting Python 2.7 as a minimum version, so many Python 3-like structures are available. In particular, these `__future__` imports are used to make the code as 3-esque as possible:
+Coding conventions
+------------------
 
-    from __future__ import print_function
-    from __future__ import division
-    from __future__ import absolute_imports
+ * all python 2 files must contain `from __future__ import division, absolute_import, print_function
+ * exceptions must use `except A as B:` instead of `except A, B:`
+ * `str.format()` should be used instead of the `%` operator
 
-The first two are implemented now across the codebase. The third one is almost everywhere and raises an error from time to time (it got added throughout the codebase in January 2015). I'm also using `except A as B:` instead of `except A, B:`. I'm slowly transitioning to `str.format()` instead of the `%` operator (I find this kind of formatting easier to read anyway).
+
+
+Outstanding concerns
+--------------------
 
 One eventual hurdle: I'm currently using the `buffer` object to force SQLite to store byte strings in the database. In 3.x, you just use `bytes` objects instead of `buffer`s to accomplish this.
 
