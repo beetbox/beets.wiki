@@ -31,3 +31,4 @@ Post transition
 ---------------
 
  * remove `__future__` imports
+ * remove `u'` (and `u"`) prefixes
