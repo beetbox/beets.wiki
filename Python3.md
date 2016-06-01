@@ -21,11 +21,6 @@ One eventual hurdle: We're currently using the `buffer` object to force SQLite t
  * `ur'` cannot be used in py 3 even though `u'` is allowed
  * use a helper like six or python-future
 
-Dependencies
-------------
-
-Munkres will need help porting to Python 3.
-
 [py3k]: http://docs.python.org/dev/
 
 
