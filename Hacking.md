@@ -64,11 +64,10 @@ If you're interested in helping with the project, the best thing to do is to fin
 * We maintain a set of [feature requests marked as "bite-sized"][bitesize]. These are issues that would serve as a good introduction to the codebase. Claim one and start exploring!
 * Our [test coverage](https://codecov.io/github/beetbox/beets) is somewhat low. You can help out by finding low-coverage modules on Coveralls and adding new tests.
 * There are several ways to improve the tests in general (see [[Testing]]) and some places to think about performance optimization (see [[Optimization]]).
-* Do you use Windows or have access to a box where you can? Our [test suite currently fails on Windows][wintests]. You can help by running the test suite, finding a failing test, and fixing the test or the code. If you can think of Windows-specific behavior to test, add that too!
 * The [API documentation][apidocs] are currently quite spare. You can help by adding to the docstrings in the code and to the documentation pages themselves.
 
 [bitesize]: https://github.com/beetbox/beets/issues?labels=bitesize
-[wintests]: https://github.com/beetbox/beets/issues/670
+
 
 
 ## How to Submit Your Work
