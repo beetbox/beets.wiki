@@ -18,7 +18,6 @@ One eventual hurdle: We're currently using the `buffer` object to force SQLite t
 
  * minimum python 3 version? (likely 3.3 initially due to `u'`)
  * `ur'` cannot be used in py 3 even though `u'` is allowed
- * use a helper like six or python-future
 
 [py3k]: http://docs.python.org/dev/
 
@@ -30,3 +29,4 @@ Post transition
  * run 2to3 to make sure we got everything (but be careful of all the `list(map())` wraps, we don't need them all)
  * audit all calls to open() (or any other I/O) to see if we can read/write them as text vs binary
  * remove any  PY2/3 version checks and the related code
+ * remove any usage of six
