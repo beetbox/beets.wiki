@@ -20,7 +20,6 @@ One eventual hurdle: We're currently using the `buffer` object to force SQLite t
 
 [py3k]: http://docs.python.org/dev/
 
-
 Post transition
 ---------------
 
@@ -29,3 +28,4 @@ Post transition
  * audit all calls to open() (or any other I/O) to see if we can read/write them as text vs binary
  * remove any  PY2/3 version checks and the related code
  * remove any usage of six
+ * add python 3 to trove classification
