@@ -11,13 +11,6 @@ Coding conventions
  * `str.format()` should be used instead of the `%` operator
  * calls to `map()` should be wrapped in `list()` when a list is expected as it returns an `iter` in python 3
 
-Outstanding concerns
---------------------
-
-One eventual hurdle: We're currently using the `buffer` object to force SQLite to store byte strings in the database. In 3.x, you just use `bytes` objects instead of `buffer`s to accomplish this.
-
- * minimum python 3 version? (likely 3.3 initially due to `u'`)
-
 [py3k]: http://docs.python.org/dev/
 
 Post transition
@@ -29,3 +22,4 @@ Post transition
  * remove any  PY2/3 version checks and the related code
  * remove any usage of six
  * add python 3 to trove classification
+ * replace buffer with memoryview
