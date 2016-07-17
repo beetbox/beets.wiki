@@ -23,3 +23,4 @@ Post transition
  * remove any usage of six
  * add python 3 to trove classification
  * replace buffer with memoryview
+ * replace `codecs.open` with `open`
