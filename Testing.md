@@ -4,6 +4,8 @@ The usual way to run the tests is with [nose](https://nose.readthedocs.org/en/la
 
 To run the tests for multiple Python versions, compile the docs, and check style, use [tox](http://tox.readthedocs.org). Just type `tox` or use something like `tox -e py27` to test a specific configuration. [detox](https://pypi.python.org/pypi/detox/) makes this go faster.
 
+You can disable a hand-selected set of "slow" tests by setting the environment variable SKIP_SLOW_TESTS before running them.
+
 Other ways to run the tests:
 
 * `python setup.py test` (although log messages are not silenced)
