@@ -31,6 +31,7 @@ Writing tests is done by adding or modifying files in folder [test](https://gith
   * `self.assertFalse`
   * `self.assertRaises`
 * For detaild information see [Python unittest](https://docs.python.org/2/library/unittest.html)
+* **AVOID** using the `start()` and `stop()` methods of `mock.patch`, as they require manual cleanup. Use the annotation or context manager forms instead.
 
 #### Running single tests
 While you are writing you may want to test your new test. Assuming the test file you are working on is _test_template.py_, you can run this test by typing `nosetests test.test_template` in a shell in the root directory of your beets repository
