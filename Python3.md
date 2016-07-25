@@ -24,3 +24,4 @@ Post transition
  * add python 3 to trove classification
  * replace buffer with memoryview
  * replace `codecs.open` with `open`
+ * use explicit keyword arg names in function definitions - PY2: `def foo(.., **kwargs)` -> PY3: `def foo(.., arg1=None, arg2=None, ...)` as per https://docs.python.org/3.3/tutorial/controlflow.html#arbitrary-argument-lists
