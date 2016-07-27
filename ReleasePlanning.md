@@ -3,7 +3,7 @@
 ## Refactoring & Reorganizing
 
 - Beta-quality Python 3 support everywhere.
-- ["Modularize beets"](https://github.com/beetbox/beets/pull/1966): split off MediaFile, Confuse, dbcore.
+- ["Modularize beets"](https://github.com/beetbox/beets/pull/1966): split off MediaFile, Confuse, DBCore.
 - Click.
 - Focus on profiling & performance.
 
