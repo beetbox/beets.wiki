@@ -3,14 +3,16 @@
 ## Refactoring & Reorganizing
 
 - Beta-quality Python 3 support everywhere.
-- "Modularize beets" issue: split off MediaFile, Confuse, dbcore.
+- ["Modularize beets"](https://github.com/beetbox/beets/pull/1966): split off MediaFile, Confuse, dbcore.
 - Click.
+- Focus on profiling & performance.
 
 ## Major Features
 
-- AURA
+- [AURA](https://github.com/beetbox/aura)
   - Finalize first AURA spec
   - AURA plugin for beets
+- [New importer UI](https://github.com/beetbox/beets/pull/1685)
 
 ## Smaller, Often-Requested Features
 
