@@ -1,6 +1,6 @@
 Porting to Python 3
 ===================
-We're in the process of porting the entire beets codebase and its dependencies to [Python 3.x][py3k].
+We're in the process of porting the entire beets codebase to [Python 3.x][py3k].
 
 
 Coding conventions
