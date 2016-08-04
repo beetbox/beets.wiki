@@ -13,15 +13,20 @@ Coding conventions
 
 [py3k]: http://docs.python.org/dev/
 
-Post transition
----------------
+PY3 initial support TODO
+------------------------
+
+ * add python 3 to trove classification
+
+PY3 only TODO
+-------------
 
  * remove `u'` (and `u"`) prefixes
  * run 2to3 to make sure we got everything (but be careful of all the `list(map())` wraps, we don't need them all)
  * audit all calls to open() (or any other I/O) to see if we can read/write them as text vs binary
  * remove any  PY2/3 version checks and the related code
  * remove any usage of six
- * add python 3 to trove classification
+
  * replace buffer with memoryview
  * replace `codecs.open` with `open`
  * use explicit keyword arg names in function definitions - PY2: `def foo(.., **kwargs)` -> PY3: `def foo(.., arg1=None, arg2=None, ...)` as per https://docs.python.org/3.3/tutorial/controlflow.html#arbitrary-argument-lists
