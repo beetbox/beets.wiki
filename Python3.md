@@ -31,4 +31,5 @@ PY3 only TODO
  * replace `codecs.open` with `open`
  * use explicit keyword arg names in function definitions - PY2: `def foo(.., **kwargs)` -> PY3: `def foo(.., arg1=None, arg2=None, ...)` as per https://docs.python.org/3.3/tutorial/controlflow.html#arbitrary-argument-lists
  * use `str.format` style (`{}`) in `beets.logger` or drop it completely https://docs.python.org/3/whatsnew/3.2.html#logging
+ * Remove `F405` from flake8 `ignore` configurtion if `beets.logging` is replaced 
  * use more 3.x only functions from shutil to replace some of the functions in `beets.util` https://docs.python.org/3.4/library/shutil.html (TODO: be more specific)
