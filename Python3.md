@@ -26,7 +26,7 @@ PY3 only TODO
  * audit all calls to open() (or any other I/O) to see if we can read/write them as text vs binary
  * remove any  PY2/3 version checks and the related code
  * remove any usage of six
-
+ * remove `# -*- coding: utf-8 -*-` from all python files
  * replace buffer with memoryview
  * replace `codecs.open` with `open`
  * use explicit keyword arg names in function definitions - PY2: `def foo(.., **kwargs)` -> PY3: `def foo(.., arg1=None, arg2=None, ...)` as per https://docs.python.org/3.3/tutorial/controlflow.html#arbitrary-argument-lists
