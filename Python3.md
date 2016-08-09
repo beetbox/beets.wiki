@@ -28,7 +28,7 @@ PY3 only TODO
  * remove any usage of six
  * remove `# -*- coding: utf-8 -*-` from all python files
  * replace buffer with memoryview
- * replace `codecs.open` with `open`
+ * replace `codecs.open`, `io.open` with `open`
  * use explicit keyword arg names in function definitions - PY2: `def foo(.., **kwargs)` -> PY3: `def foo(.., arg1=None, arg2=None, ...)` as per https://docs.python.org/3.3/tutorial/controlflow.html#arbitrary-argument-lists
  * use `str.format` style (`{}`) in `beets.logger` or drop it completely https://docs.python.org/3/whatsnew/3.2.html#logging
  * Remove `F405` from flake8 `ignore` configurtion if `beets.logging` is replaced
