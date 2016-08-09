@@ -34,3 +34,4 @@ PY3 only TODO
  * Remove `F405` from flake8 `ignore` configurtion if `beets.logging` is replaced
  * change `flake8-coding` configuration to `no-accept-encodings`
  * use more 3.x only functions from shutil to replace some of the functions in `beets.util` https://docs.python.org/3.4/library/shutil.html (TODO: be more specific)
+ * drop `mock` dep since it's part of the stdlib (py >= 3.3)
