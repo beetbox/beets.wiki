@@ -12,7 +12,7 @@ Other ways to run the tests:
 * `cd test ; python testall.py` (ditto)
 * [py.test](http://pytest.org)
 
-You can also see the latest test results [on Travis](https://travis-ci.org/sampsyo/beets).
+You can also see the latest test results on [Linux](https://travis-ci.org/beetbox/beets/) and on [Windows](https://ci.appveyor.com/project/beetbox/beets/).
 
 ### Test Dependencies
 
