@@ -41,10 +41,6 @@ While you are writing you may want to test your new test. Assuming the test file
 
 `nosetests --with-coverage`: Coverage is pretty low still -- see the current status on [Codecov](https://codecov.io/github/beetbox/beets).
 
-`python -3 testall.py`: Raises a few warnings, and a _lot_ of warnings for
-Mutagen. Right now, the warnings are: buffer has been replaced with memoryview
-in py3k, and we use some integer division.
-
 Use [unicode-nazi](http://pypi.python.org/pypi/unicode-nazi). This tool finds lots of places
 where we're sloppy about Unicode strings. Try running `python -m unicodenazi beet version`
 or putting `import unicodenazi` at the top of `testall.py`.
