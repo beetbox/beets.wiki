@@ -25,6 +25,7 @@ PY3 only TODO
  * remove `u'` (and `u"`) prefixes from code
  * remove `u'` (and `u"`) prefixes from documentation
  * remove `u'` (and `u"`) prefixes from wiki
+ * delete https://github.com/beetbox/beets/wiki/String-literals page
  * run 2to3 to make sure we got everything
  * audit all calls to open() (or any other I/O) to see if we can read/write them as text vs binary
  * remove any  PY2/3 version checks and the related code
