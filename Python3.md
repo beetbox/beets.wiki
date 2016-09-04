@@ -7,7 +7,7 @@ Coding conventions
 ------------------
 
  * exceptions must use `except A as B:` instead of `except A, B:`
- * `str.format()` should be used instead of the `%` operator
+
  * calls to `map()` should be wrapped in `list()` when a list is expected as it returns an `iter` in python 3
 
 [py3k]: http://docs.python.org/dev/
