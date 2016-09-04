@@ -1,5 +1,9 @@
 This is a to-do list for every new release. Many steps can be automated with the `extras/release.py` script.
 
+## Pre
+
+1. Fix/close any bugs labeled [Blocker](https://github.com/beetbox/beets/labels/blocker)
+
 ## Finalize
 
 1. Run all the tests: `tox` or `detox`
