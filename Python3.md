@@ -6,7 +6,6 @@ We're in the process of porting the entire beets codebase to [Python 3.x][py3k].
 Coding conventions
 ------------------
 
- * all python 2 files must contain `from __future__ import division, absolute_import, print_function`
  * exceptions must use `except A as B:` instead of `except A, B:`
  * `str.format()` should be used instead of the `%` operator
  * calls to `map()` should be wrapped in `list()` when a list is expected as it returns an `iter` in python 3
