@@ -103,6 +103,7 @@ There are a few coding conventions we use in beets:
 * Always use the [future imports][] `print_function`, `division`, and
   `absolute_import`, but *not* `unicode_literals`. These help keep your code
   modern and will help in the eventual move to Python 3.
+* `str.format()` should be used instead of the `%` operator
 * Never `print` informational messages; use the [logging][] module instead. In
   particular, we have our own logging shim, so you'll see `from beets import
   logging` in most files.
