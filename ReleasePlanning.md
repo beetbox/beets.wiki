@@ -21,5 +21,5 @@
 
 # Upcoming Milestones
 
-- 1.4.0: dependency on six, initial/partial Python 3 support
+- 1.4.0: dependency on six, beta Python 3 support
 - ???: MediaFile separated
