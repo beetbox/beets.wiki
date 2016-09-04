@@ -2,7 +2,7 @@ This is a to-do list for every new release. Many steps can be automated with the
 
 ## Pre
 
-1. Fix/close any bugs labeled [Blocker](https://github.com/beetbox/beets/labels/blocker)
+1. Fix/close any bugs labeled [blocker](https://github.com/beetbox/beets/labels/blocker)
 
 ## Finalize
 
