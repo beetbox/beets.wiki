@@ -110,6 +110,7 @@ There are a few coding conventions we use in beets:
     * Always log Unicode strings (e.g., `log.debug(u"hello world")`).
     * The loggers use [str.format][]-style logging instead of ``%``-style, so
       you can type `log.debug(u"{0}", obj)` to do your formatting.
+ * exceptions must use `except A as B:` instead of `except A, B:`
 
 [future imports]: http://docs.python.org/library/__future__.html
 [logging]: http://docs.python.org/library/logging.html
