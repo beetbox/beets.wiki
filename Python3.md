@@ -6,8 +6,6 @@ We're in the process of porting the entire beets codebase to [Python 3.x][py3k].
 Coding conventions
 ------------------
 
- * exceptions must use `except A as B:` instead of `except A, B:`
-
  * calls to `map()` should be wrapped in `list()` when a list is expected as it returns an `iter` in python 3
 
 [py3k]: http://docs.python.org/dev/
