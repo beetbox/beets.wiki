@@ -1,6 +1,7 @@
 Porting to Python 3
 ===================
-We're in the process of porting the entire beets codebase to [Python 3.x][py3k].
+
+As of version 1.4, beets supports both [Python 3.x][py3k] and 2.x. Sometime soon, we'll drop support for 2.x.
 
 
 Coding conventions
