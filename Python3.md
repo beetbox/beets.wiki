@@ -14,7 +14,6 @@ Coding conventions
 PY3 initial support TODO
 ------------------------
 
- * add python 3 to trove classification
  * check documentation for 2.x, 3.x references
  * check wiki for 2.x, 3.x references
 
