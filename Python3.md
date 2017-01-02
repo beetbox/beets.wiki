@@ -38,5 +38,6 @@ PY3 only TODO
  * change `flake8-coding` configuration to `no-accept-encodings`
  * use more 3.x only functions from shutil to replace some of the functions in `beets.util` https://docs.python.org/3.4/library/shutil.html (TODO: be more specific)
  * drop `mock` dep since it's part of the stdlib (py >= 3.3)
- * replace deprecated `inspect.getargspec`
+ * remove `enum34` dep since it's part of the stdlib ( >= 3.4)
+ * replace deprecated `inspect.getargspec`? (became undeprecated in 3.6)
  * Remove unnecessary traceback passing in `HumanReadableException`
