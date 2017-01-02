@@ -27,6 +27,7 @@ PY3 only TODO
  * run 2to3 to make sure we got everything
  * audit all calls to open() (or any other I/O) to see if we can read/write them as text vs binary
  * remove any  PY2/3 version checks and the related code
+ * search for all comments with Python 2,Python 3,Python2,Python3,PY2,PY3
  * remove py2 specific tests and packages in .travis.yml
  * remove any usage of six
  * remove `# -*- coding: utf-8 -*-` from all python files
