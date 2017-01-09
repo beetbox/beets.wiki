@@ -36,7 +36,7 @@ This is also a good time to tag and release the other libraries in the beets eco
 
 1. Change "default version" on [Read the Docs](http://readthedocs.org/dashboard/beets/versions/).
 2. Announce on Twitter ([@b33ts](http://twitter.com/b33ts)).
-3. Announce on forums.
+3. Announce on [Discourse](http://discourse.beets.io).
 4. Email mailing list.
 
 The distro packages have their own maintainers. Non-exhaustive list:
