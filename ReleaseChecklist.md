@@ -1,6 +1,6 @@
 This is a to-do list for every new release. Many steps can be automated with the `extras/release.py` script.
 
-## Pre
+## Prepare
 
 1. Fix/close any bugs labeled [blocker](https://github.com/beetbox/beets/labels/blocker)
 
