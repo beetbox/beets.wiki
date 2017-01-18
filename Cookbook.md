@@ -50,3 +50,4 @@ Since beets has a quite powerful query tool, This list contains some useful and 
  * Replace 12800 with whatever bitrate you are looking for
 * See a list of all albums with the tracks listed in order of bit rate `beet ls -f '$bitrate $artist - $title' | sort -n`
 * See a list of all albums with the tracks listed in order of sample rate `beet ls -f '$samplerate $artist - $title' | sort -n`
+* See a list of albums and their formats (note that beet ls --album -f '... $format' doesn't do what you want, because there is no notion of an album format). If an album's tracks exist in multiple formats, the album will appear in the list once for each format. `beet ls -f '$albumartist $album $format' | sort | uniq`
