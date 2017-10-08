@@ -30,7 +30,7 @@ Writing tests is done by adding or modifying files in folder [test](https://gith
   * `self.assertTrue`
   * `self.assertFalse`
   * `self.assertRaises`
-* For detaild information see [Python unittest](https://docs.python.org/2/library/unittest.html)
+* For detailed information see [Python unittest](https://docs.python.org/2/library/unittest.html)
 * **AVOID** using the `start()` and `stop()` methods of `mock.patch`, as they require manual cleanup. Use the annotation or context manager forms instead.
 
 #### Running single tests
