@@ -28,9 +28,8 @@ source directory to run beets from there.
 
 ## Getting Involved
 
-Consider joining the [mailing list for
-beets](http://groups.google.com/group/beets-users). It's fairly low-traffic and
-is used by both users and developers on the project. Also come hang out in the #beets
+Consider signing up for the [Discourse forum for
+beets](https://discourse.beets.io). Also come hang out in the #beets
 IRC channel on Freenode.
 
 
