@@ -19,6 +19,11 @@ Beets Web UI is the visual representation of your music library in a web interfa
 * Possible fan art to accompany artist information
 * Reports - Needs more detail
 * Charts and statistics - Needs more detail (Potential to use http://d3js.org/)
+* Create and browse playlists
+    * Basic playlists based on metadata (artist, album, year, random, etc.)
+    * Playlist plugins (for example, in the long term it would be possible to create playlists based on music similarity)
+* Support playback loudness normalization using ReplayGain or the EBU R128 standard.
+
 
 ## What are the origins of Beets Web UI and where can I read more about it?
 * https://github.com/beetbox/beets/issues/738 (subtask of the larger https://github.com/beetbox/beets/issues/718)
