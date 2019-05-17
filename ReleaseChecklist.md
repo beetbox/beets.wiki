@@ -6,7 +6,7 @@ This is a to-do list for every new release. Many steps can be automated with the
 
 ## Finalize
 
-1. Run all the tests: `tox` or `detox`
+1. Run all the tests: `tox -p all`
 2. Check manually that `setup.py` looks up to date (dependencies, version number, packages, etc).
 3. Add a human-readable summary paragraph to the top of the changelog. Clean up any changelog typos.
 4. Datestamp the changelog: `release.py datestamp`
