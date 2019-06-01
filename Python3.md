@@ -40,6 +40,5 @@ PY3 only TODO
  * use more 3.x only functions from shutil to replace some of the functions in `beets.util` https://docs.python.org/3.4/library/shutil.html (TODO: be more specific)
  * drop `mock` dep since it's part of the stdlib (py >= 3.3)
  * remove `enum34` dep since it's part of the stdlib ( >= 3.4)
- * replace deprecated `inspect.getargspec`
  * Remove unnecessary traceback passing in `HumanReadableException`
   * integrate various suggestions from https://eev.ee/blog/2016/07/31/python-faq-why-should-i-use-python-3/
