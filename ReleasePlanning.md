@@ -2,8 +2,6 @@
 
 ## Refactoring & Reorganizing
 
-- Beta-quality Python 3 support everywhere.
-- ["Modularize beets"](https://github.com/beetbox/beets/pull/1966): split off MediaFile, Confuse, DBCore.
 - Click.
 - Focus on profiling & performance.
 
@@ -18,8 +16,3 @@
 
 - attachments
 - set metadata on import with CLI flag
-
-# Upcoming Milestones
-
-- 1.4.0: dependency on six, beta Python 3 support
-- ???: MediaFile separated
