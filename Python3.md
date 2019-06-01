@@ -11,11 +11,6 @@ Coding conventions
 
 [py3k]: http://docs.python.org/dev/
 
-PY3 initial support TODO
-------------------------
-
- * check documentation for 2.x, 3.x references
- * check wiki for 2.x, 3.x references
 
 PY3 only TODO
 -------------
