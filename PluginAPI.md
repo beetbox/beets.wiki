@@ -114,3 +114,10 @@ Other Possibilities
 
 
 We could eventually **move away from `optparse`**. In particular, [Argh](http://packages.python.org/argh/) is a *really* clean-looking wrapper for the newer `argparse`. To use it, however, we'll need to do something horrible to monkey-patch 2.7's argparse to support aliases. I wrote the patch that adds alias support in 3.2, but it is not backported to 2.7: http://hg.python.org/cpython/rev/4c0426261148/
+
+Extending MediaFile
+-------------------
+
+Beets has a mechanism to add new tags to MediaFile in plugins. On the original PR for the plugin architecture refactor @sampsyo [said](https://github.com/beetbox/beets/pull/607#issuecomment-38387100) that this should be removed. In #2621 it was discussed that it globally modifies MediaFile, which is undesirable.
+
+A search on GitHub shows several plugins using it ([example](https://github.com/kergoth/Beets-Library/blob/master/Beets/plugins/itunesadvisory.py)) so we shouldn't just rip it out. It would be nice to implement it on top of the custom field <-> tag mapping feature.
