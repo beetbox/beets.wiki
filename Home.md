@@ -12,7 +12,6 @@ These pages are more of interest to developers:
 * [[Optimization]]: If we ever get to a point where performance is a higher priority than functionality, this page lists some possible optimization opportunities.
 * [[Refactoring]]: Some plans for small- to medium-sized refactorings that beets might need.
 * [[ReleaseChecklist]]: How to make a new release of beets.
-* [[Architecture]]: Evolving notes about the project's software architecture.
 * [[Python3]]: Notes on porting beets to Python 3.x.
 * [[Issues]]: How we manage bug reports and feature requests.
 
