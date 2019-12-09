@@ -21,9 +21,18 @@ such that the package will be installed to your home directory (compare with the
 Alternatively, you can get the source via 
 [git at GitHub](http://github.com/beetbox/beets). The pip method above installs
 dependencies automatically, but if you do it manually, you can use pip to
-install the Python modules `mutagen`, `munkres`, `unidecode`, `pyYAML`, and
-`musicbrainzngs`. With that in place, you can just type `./beet` in the
-source directory to run beets from there.
+install these Python modules:  
+* `mutagen`
+* `munkres`
+* `unidecode`
+* `pyYAML`
+* `musicbrainzngs`
+* `confuse`
+* `mediafile`
+* `jellyfish`
+
+Please be aware that this list might be out of date, but [setup.py](https://github.com/beetbox/beets/blob/60bba370c0ecc58b4057d78867273e5936d22dee/setup.py#L89-L110) contains a list that is always up to date.  
+With all the required modules in place, you can just type `./beet` in the source directory to run beets from there.
 
 
 ## Getting Involved
