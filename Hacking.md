@@ -31,8 +31,7 @@ install these Python modules:
 * `mediafile`
 * `jellyfish`
 
-Please be aware that this list might be out of date, but [setup.py](https://github.com/beetbox/beets/blob/60bba370c0ecc58b4057d78867273e5936d22dee/setup.py#L89-L110) contains a list that is always up to date.  
-With all the required modules in place, you can just type `./beet` in the source directory to run beets from there.
+Please be aware that this list might be out of date, but [setup.py](https://github.com/beetbox/beets/blob/60bba370c0ecc58b4057d78867273e5936d22dee/setup.py#L89-L110) contains a list that is always up to date. With all the required modules in place, you can just type `./beet` in the source directory to run beets from there.
 
 
 ## Getting Involved
