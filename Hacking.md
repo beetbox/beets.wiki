@@ -1,36 +1,4 @@
-# Thank you!
-First off, thank you for considering contributing to `beets`. It's people like you that continue to allow `beets` to succeed.
-
-Following these guidelines helps to communicate that you respect the time of the developers managing and developing this open source project. In return, they should reciprocate that respect in addressing your issue, assessing changes, and helping you finalize your pull requests.
-
-# Types of contributions
-
-`beets` is an open source project and we love to receive contributions from our community — you! There are many ways to contribute, programmer or not.
-
-## Non-programming contribution ideas
-* Promote beets! Help get the word out by telling your friends, writing a blog
-  post, or discussing it on a forum you frequent.
-* Improve the [documentation][docs]. It's incredibly easy to contribute here:
-  just find a page you want to modify and hit the "Edit on GitHub" button in
-  the upper-right. You can automatically send us a pull request for your
-  changes.
-* GUI design. For the time being, beets is a command-line-only affair. But
-  that's mostly because I don't have any great ideas for what a good GUI
-  should look like. If you have those great ideas, please get in touch.
-* Benchmarks. We'd like to have a consistent way of measuring speed
-  improvements in beets' tagger and other functionality as well as a way of
-  comparing beets' performance to other tools. You can help by compiling a
-  library of freely-licensed music files (preferably with incorrect metadata)
-  for testing and measurement.
-* Think you have a nice config or unique use-case for beets? We'd love to hear about it! Submit a post to our [our forums](https://discourse.beets.io/) for a chance to get featured in our blog or use-case page.
-* Consider helping out in [our forums](https://discourse.beets.io/) by responding to support requests or driving some new discussions. 
-
-[docs]: http://beets.readthedocs.org/
-
-## Programming contributions
-As a programmer (even if you're just a beginner!), you have a ton of opportunities to get your feet wet with `beets`
-
-### Getting the Source
+## Getting the Source
 
 The easiest way to get started with the latest beets source is to use [pip](http://pip.openplans.org/)  to install an "editable" package. This can be done with one command:
 
@@ -65,16 +33,49 @@ install these Python modules:
 
 Please be aware that this list might be out of date, but [setup.py](https://github.com/beetbox/beets/blob/60bba370c0ecc58b4057d78867273e5936d22dee/setup.py#L89-L110) contains a list that is always up to date. With all the required modules in place, you can just type `./beet` in the source directory to run beets from there.
 
-### Code contribution ideas
-* We maintain a set of [issues marked as "bite-sized"](https://github.com/beetbox/beets/labels/bitesize). These are issues that would serve as a good introduction to the codebase. Claim one and start exploring!
+
+## Getting Involved
+
+Consider signing up for the [Discourse forum for
+beets](https://discourse.beets.io). Also come hang out in the #beets
+IRC channel on Freenode.
+
+
+### Contributing as a Non-Programmer
+
+You can help out with the beets project even if you're not a Python hacker! Here
+are a few ideas:
+
+* Promote beets! Help get the word out by telling your friends, writing a blog
+  post, or discussing it on a forum you frequent.
+* Improve the [documentation][docs]. It's incredibly easy to contribute here:
+  just find a page you want to modify and hit the "Edit on GitHub" button in
+  the upper-right. You can automatically send us a pull request for your
+  changes.
+* GUI design. For the time being, beets is a command-line-only affair. But
+  that's mostly because I don't have any great ideas for what a good GUI
+  should look like. If you have those great ideas, please get in touch.
+* Benchmarks. We'd like to have a consistent way of measuring speed
+  improvements in beets' tagger and other functionality as well as a way of
+  comparing beets' performance to other tools. You can help by compiling a
+  library of freely-licensed music files (preferably with incorrect metadata)
+  for testing and measurement.
+
+[docs]: http://beets.readthedocs.org/
+
+
+### Contributing Code
+
+If you're interested in helping with the project, the best thing to do is to find something you want beets to do but it doesn't currently do and implement it. Here are some places to get started:
+
+* We maintain a set of [feature requests marked as "bite-sized"][bitesize]. These are issues that would serve as a good introduction to the codebase. Claim one and start exploring!
 * Our [test coverage](https://codecov.io/github/beetbox/beets) is somewhat low. You can help out by finding low-coverage modules on Coveralls and adding new tests.
 * There are several ways to improve the tests in general (see [[Testing]]) and some places to think about performance optimization (see [[Optimization]]).
-* Not all of our code is up to our coding conventions. In particular, the [API documentation][apidocs] are currently quite sparse. You can help by adding to the docstrings in the code and to the documentation pages themselves.
+* The [API documentation][apidocs] are currently quite spare. You can help by adding to the docstrings in the code and to the documentation pages themselves.
 
-## Your first contribution
-If this is your first time contributing to an open source project, welcome! If you are confused at all about how to contribute or what to contribute, take a look at [this great tutorial](http://makeapullrequest.com/), or stop by our [gitter chat room](https://gitter.im/beetbox/beets#) if you have any questions. 
+[bitesize]: https://github.com/beetbox/beets/issues?labels=bitesize
 
-We maintain a list of issues we feel are perfect for first-timers tagged "[good first issue](https://github.com/beetbox/beets/labels/good%20first%20issue)". These issues are perfect for anyone new to open source. In fact, we encourage only users who are new to open source to tackle these. Ideally, the goal for these issues is to get users comfortable with contributing to an open source project for the first time. Please, do not hesitate to ask any questions.
+
 
 ## How to Submit Your Work
 
@@ -92,13 +93,13 @@ Do you have a great bug fix, new feature, or documentation expansion you'd like 
 Remember, code contributions have four parts: the code, the tests, the documentation, and the changelog entry. Thank you for contributing!
 
 
-# The Code
+## The Code
 
 The documentation has an [API documentation section][apidocs] that serves as an introduction to beets' design. There's also an [[Architecture]] page on this wiki.
 
 [apidocs]: http://beets.readthedocs.org/en/latest/dev/api.html
 
-## Coding Conventions
+### Coding Conventions
 
 There are a few coding conventions we use in beets:
 
@@ -125,7 +126,7 @@ There are a few coding conventions we use in beets:
 
 We follow [PEP 8](http://www.python.org/dev/peps/pep-0008/) for style. The buildbot and `tox` will complain if you use tabs for indentation, for example.
 
-## Handling Paths
+### Handling Paths
 
 A great deal of convention deals with the handling of **paths**. Paths are
 stored internally -- in the database, for instance -- as byte strings (not
@@ -148,7 +149,7 @@ follow:
   out a string to the terminal or log it with the `logging` module, feed it
   through this function.
 
-## Editor Settings
+### Editor Settings
 
 Personally, I work on beets with [vim](http://www.vim.org/). Here are some
 `.vimrc` lines that might help with PEP 8-compliant Python coding:
