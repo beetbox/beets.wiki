@@ -74,7 +74,7 @@ Please be aware that this list might be out of date, but [setup.py](https://gith
 ## Your first contribution
 If this is your first time contributing to an open source project, welcome! If you are confused at all about how to contribute or what to contribute, take a look at [this great tutorial](http://makeapullrequest.com/), or stop by our [gitter chat room](https://gitter.im/beetbox/beets#) if you have any questions. 
 
-We maintain a list of issues we feel are perfect for first-timers tagged [good first issue] https://github.com/beetbox/beets/labels/good%20first%20issue). These issues are perfect for anyone new to open source, and we encourage users who are only new to open source or contributing to tackle these. Ideally, the goal for these issues is to get users comfortable with contributing to an open source project for the first time. Please, do not hesitate to ask any questions.
+We maintain a list of issues we feel are perfect for first-timers tagged [good first issue] (https://github.com/beetbox/beets/labels/good%20first%20issue). These issues are perfect for anyone new to open source, and we encourage users who are only new to open source or contributing to tackle these. Ideally, the goal for these issues is to get users comfortable with contributing to an open source project for the first time. Please, do not hesitate to ask any questions.
 
 ## How to Submit Your Work
 
