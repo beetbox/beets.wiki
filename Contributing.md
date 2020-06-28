@@ -65,8 +65,8 @@ install these Python modules:
 
 Please be aware that this list might be out of date, but [setup.py](https://github.com/beetbox/beets/blob/60bba370c0ecc58b4057d78867273e5936d22dee/setup.py#L89-L110) contains a list that is always up to date. With all the required modules in place, you can just type `./beet` in the source directory to run beets from there.
 
-### Contributing Code
-* We maintain a set of [feature requests marked as "bite-sized"](https://github.com/beetbox/beets/labels/bitesize). These are issues that would serve as a good introduction to the codebase. Claim one and start exploring!
+### Code contribution ideas
+* We maintain a set of [issues marked as "bite-sized"](https://github.com/beetbox/beets/labels/bitesize). These are issues that would serve as a good introduction to the codebase. Claim one and start exploring!
 * Our [test coverage](https://codecov.io/github/beetbox/beets) is somewhat low. You can help out by finding low-coverage modules on Coveralls and adding new tests.
 * There are several ways to improve the tests in general (see [[Testing]]) and some places to think about performance optimization (see [[Optimization]]).
 * Not all of our code is up to our coding conventions. In particular, the [API documentation][apidocs] are currently quite sparse. You can help by adding to the docstrings in the code and to the documentation pages themselves.
@@ -74,7 +74,7 @@ Please be aware that this list might be out of date, but [setup.py](https://gith
 ## Your first contribution
 If this is your first time contributing to an open source project, welcome! If you are confused at all about how to contribute or what to contribute, take a look at [this great tutorial](http://makeapullrequest.com/), or stop by our [gitter chat room](https://gitter.im/beetbox/beets#) if you have any questions. 
 
-We maintain a list of issues we feel are perfect for first-timers tagged [good first issue] (https://github.com/beetbox/beets/labels/good%20first%20issue). These issues are perfect for anyone new to open source, and we encourage users who are only new to open source or contributing to tackle these. Ideally, the goal for these issues is to get users comfortable with contributing to an open source project for the first time. Please, do not hesitate to ask any questions.
+We maintain a list of issues we feel are perfect for first-timers tagged [good first issue](https://github.com/beetbox/beets/labels/good%20first%20issue). These issues are perfect for anyone new to open source, and we encourage users who are only new to open source or contributing to tackle these. Ideally, the goal for these issues is to get users comfortable with contributing to an open source project for the first time. Please, do not hesitate to ask any questions.
 
 ## How to Submit Your Work
 
