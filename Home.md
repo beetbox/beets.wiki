@@ -2,7 +2,6 @@ This is the beets wiki. It's home to developer documentation and semi-coherent n
 
 These wiki pages may be relevant to users:
 
-* [[Hacking]]: How to get involved with the beets project (even if you're not a programmer!). Also, how to live on the cutting edge by running beets from source.
 * [[Concepts]]: A high-level description of the theory of beets and its
   internals.
 
