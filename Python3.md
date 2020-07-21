@@ -37,4 +37,4 @@ PY3 only TODO
  * remove `enum34` dep since it's part of the stdlib ( >= 3.4)
  * Remove unnecessary traceback passing in `HumanReadableException`
   * integrate various suggestions from https://eev.ee/blog/2016/07/31/python-faq-why-should-i-use-python-3/
-* Switch windows CI to using github actions https://github.com/beetbox/beets/issues/3613
+* Switch windows CI to using github actions https://github.com/beetbox/beets/pull/3678
