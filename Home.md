@@ -7,7 +7,6 @@ These wiki pages may be relevant to users:
 
 These pages are more of interest to developers:
 
-* [[Testing]]: Notes on the test cases.
 * [[Optimization]]: If we ever get to a point where performance is a higher priority than functionality, this page lists some possible optimization opportunities.
 * [[Refactoring]]: Some plans for small- to medium-sized refactorings that beets might need.
 * [[ReleaseChecklist]]: How to make a new release of beets.
