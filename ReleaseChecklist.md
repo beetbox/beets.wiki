@@ -26,11 +26,13 @@ This is a to-do list for every new release. Many steps can be automated with the
     * Upload the release: `twine upload ...`
 4. Run `GITHUB_TOKEN=... release.py ghrelease` to create a [GitHub release][] with the generated Markdown changelog. This requires the [github-release](https://github.com/aktau/github-release) command-line tool and an access token.
 
-This is also a good time to tag and release the other libraries in the beets ecosystem if they've seen any updates. Specifically, this includes [pyacoustid][] and [audioread][] and will eventually encompass Confit and MediaFile.
+This is also a good time to tag and release the other libraries in the beets ecosystem if they've seen any updates. Specifically, this includes [pyacoustid][], [audioread][], [Confuse][], and [MediaFile][].
 
 [pyacoustid]: https://github.com/sampsyo/pyacoustid
 [audioread]: https://github.com/sampsyo/audioread
 [github release]: https://github.com/sampsyo/beets/releases
+[mediafile]: https://github.com/beetbox/mediafile/
+[confuse]: https://github.com/beetbox/confuse/
 
 # Announcement
 
