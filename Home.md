@@ -1,3 +1,5 @@
+[![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner2-direct.svg)](https://standwithukraine.pp.ua)
+
 This is the beets wiki. It's home to developer documentation and semi-coherent notes about the beets project. If you're looking for help *using* beets, take a look at [the beets documentation](http://beets.readthedocs.org/).
 
 These wiki pages may be relevant to users:
