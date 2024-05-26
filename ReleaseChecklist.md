@@ -42,7 +42,7 @@ This is also a good time to tag and release the other libraries in the beets eco
 
 The distro packages have their own maintainers. Non-exhaustive list:
 
-* [Arch Linux](https://www.archlinux.org/packages/community/any/beets/)
+* [Arch Linux](https://archlinux.org/packages/extra/any/beets/)
 * [Debian](http://packages.qa.debian.org/b/beets.html)
 * [Ubuntu](https://launchpad.net/ubuntu/+source/beets)
 * [FreeBSD](http://www.freebsd.org/cgi/query-pr.cgi?pr=176087)
